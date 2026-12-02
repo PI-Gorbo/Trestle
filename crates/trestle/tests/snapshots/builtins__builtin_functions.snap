@@ -1,0 +1,27 @@
+---
+source: crates/trestle/tests/builtins.rs
+expression: functions
+---
+[
+    (
+        "concat",
+        2,
+        Fn {
+            parameter: Some(
+                Literal(
+                    String,
+                ),
+            ),
+            return_type: Fn {
+                parameter: Some(
+                    Literal(
+                        String,
+                    ),
+                ),
+                return_type: Literal(
+                    String,
+                ),
+            },
+        },
+    ),
+]

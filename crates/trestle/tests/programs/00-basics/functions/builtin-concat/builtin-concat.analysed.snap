@@ -1,6 +1,5 @@
 ---
 source: crates/trestle/tests/corpus.rs
-assertion_line: 138
 expression: analysed
 ---
 TypeCheckedProgram {
@@ -10,7 +9,7 @@ TypeCheckedProgram {
                 function: TypeCheckedExpression {
                     kind: Var(
                         BindingId(
-                            0,
+                            builtin concat,
                         ),
                     ),
                     span: SourceSpan {
@@ -83,34 +82,7 @@ TypeCheckedProgram {
             ),
         },
     ],
-    bindings: [
-        TypedBinding {
-            name: "concat",
-            ty: Fn {
-                parameter: Some(
-                    Literal(
-                        String,
-                    ),
-                ),
-                return_type: Fn {
-                    parameter: Some(
-                        Literal(
-                            String,
-                        ),
-                    ),
-                    return_type: Literal(
-                        String,
-                    ),
-                },
-            },
-            span: SourceSpan {
-                offset: SourceOffset(
-                    0,
-                ),
-                length: 0,
-            },
-        },
-    ],
+    bindings: [],
     type_bindings: [
         TypedBinding {
             name: "Int",

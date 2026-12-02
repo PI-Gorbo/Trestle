@@ -468,8 +468,9 @@ mod tests {
     #[test]
     fn later_sibling_sees_earlier_let() {
         let resolved = resolve_src("let a = 1\na + 2").expect("should resolve");
-        assert_eq!(resolved.bindings.len(), 1);
-        assert_eq!(resolved.bindings[0].name, "a");
+        let first_user_binding = builtin::BUILTIN_FUNCTIONS.len();
+        assert_eq!(resolved.bindings.len(), first_user_binding + 1);
+        assert_eq!(resolved.bindings[first_user_binding].name, "a");
     }
 
     #[test]
@@ -498,8 +499,9 @@ mod tests {
     #[test]
     fn an_annotation_does_not_disturb_the_sibling_scope() {
         let resolved = resolve_src("let a: Int = 1\na + 2").expect("should resolve");
-        assert_eq!(resolved.bindings.len(), 1);
-        assert_eq!(resolved.bindings[0].name, "a");
+        let first_user_binding = builtin::BUILTIN_FUNCTIONS.len();
+        assert_eq!(resolved.bindings.len(), first_user_binding + 1);
+        assert_eq!(resolved.bindings[first_user_binding].name, "a");
         assert_eq!(
             resolved.type_bindings.len(),
             builtin::BUILTIN_LITERALS.len(),

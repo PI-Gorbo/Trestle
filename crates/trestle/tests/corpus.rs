@@ -55,6 +55,41 @@ fn render_analysis_error(path: &str, src: &str, error: AnalysisError) -> String 
     }
 }
 
+/// Builtins take the first `BindingId`s, so every user binding's id moves whenever a builtin
+/// is added. Shift ids down so a program's own bindings always start at 0, and name
+/// references to builtins. Adding a builtin then changes no existing snapshot.
+fn normalise_binding_ids(debug: &str) -> String {
+    const MARKER: &str = "BindingId(";
+    let builtins = trestle::builtin::BUILTIN_FUNCTIONS;
+    let mut out = String::with_capacity(debug.len());
+    let mut rest = debug;
+    while let Some(pos) = rest.find(MARKER) {
+        // `TypeBindingId(` contains the marker but is a separate id space; leave it alone.
+        let is_type_binding = rest[..pos].ends_with("Type");
+        out.push_str(&rest[..pos + MARKER.len()]);
+        rest = &rest[pos + MARKER.len()..];
+        if is_type_binding {
+            continue;
+        }
+        let whitespace = rest.len() - rest.trim_start().len();
+        out.push_str(&rest[..whitespace]);
+        rest = &rest[whitespace..];
+        let digits = rest
+            .find(|c: char| !c.is_ascii_digit())
+            .unwrap_or(rest.len());
+        let id: usize = rest[..digits]
+            .parse()
+            .expect("a `BindingId(` is followed by its index");
+        rest = &rest[digits..];
+        match id.checked_sub(builtins.len()) {
+            Some(user_id) => out.push_str(&user_id.to_string()),
+            None => out.push_str(&format!("builtin {}", builtins[id].name)),
+        }
+    }
+    out.push_str(rest);
+    out
+}
+
 /// A compiler stage to snapshot. Each maps to a public entry point and a
 /// snapshot-file suffix (`.ast` / `.analysed` / `.eval` / `.error`).
 enum Stage {
@@ -129,13 +164,18 @@ fn run_stage(path: &str, src: &str, stage: Stage) {
                 insta::assert_debug_snapshot!(format!("{stem}.ast"), program);
             }
             Stage::Analyse => {
-                let analysed = trestle::analyse(program).unwrap_or_else(|e| {
+                let mut analysed = trestle::analyse(program).unwrap_or_else(|e| {
                     panic!(
                         "failed to analyse `{path}`:\n{}",
                         render_analysis_error(path, src, e)
                     )
                 });
-                insta::assert_debug_snapshot!(format!("{stem}.analysed"), analysed);
+                // Builtins are pinned once in `tests/builtins.rs`, not in every program.
+                analysed
+                    .bindings
+                    .drain(..trestle::builtin::BUILTIN_FUNCTIONS.len());
+                let analysed = normalise_binding_ids(&format!("{analysed:#?}"));
+                insta::assert_snapshot!(format!("{stem}.analysed"), analysed);
             }
             Stage::Eval => {
                 let analysed = trestle::analyse(program).unwrap_or_else(|e| {
@@ -147,7 +187,8 @@ fn run_stage(path: &str, src: &str, stage: Stage) {
                 let value = trestle::evaluate::evaluate(analysed).unwrap_or_else(|e| {
                     panic!("failed to eval `{path}`:\n{}", render_error(path, src, e))
                 });
-                insta::assert_debug_snapshot!(format!("{stem}.eval"), value);
+                let value = normalise_binding_ids(&format!("{value:#?}"));
+                insta::assert_snapshot!(format!("{stem}.eval"), value);
             }
             // Inverse of `Analyse`: the program is *meant* to be rejected, so a success is
             // the failure mode. Snapshot the errors' structured `Debug` (matching the other
@@ -155,7 +196,8 @@ fn run_stage(path: &str, src: &str, stage: Stage) {
             Stage::Error => match trestle::analyse(program) {
                 Ok(_) => panic!("expected `{path}` to fail analysis, but it succeeded"),
                 Err(errors) => {
-                    insta::assert_debug_snapshot!(format!("{stem}.error"), errors);
+                    let errors = normalise_binding_ids(&format!("{errors:#?}"));
+                    insta::assert_snapshot!(format!("{stem}.error"), errors);
                 }
             },
             // Inverse of `Eval`: the program is well-typed, so analysis must succeed; it is
@@ -172,7 +214,8 @@ fn run_stage(path: &str, src: &str, stage: Stage) {
                         panic!("expected `{path}` to fault at runtime, but it produced {value:?}")
                     }
                     Err(error) => {
-                        insta::assert_debug_snapshot!(format!("{stem}.eval-error"), error)
+                        let error = normalise_binding_ids(&format!("{error:#?}"));
+                        insta::assert_snapshot!(format!("{stem}.eval-error"), error)
                     }
                 }
             }

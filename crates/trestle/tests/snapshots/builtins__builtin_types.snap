@@ -1,0 +1,36 @@
+---
+source: crates/trestle/tests/builtins.rs
+expression: types
+---
+[
+    (
+        "Int",
+        Literal(
+            Int,
+        ),
+    ),
+    (
+        "Float",
+        Literal(
+            Float,
+        ),
+    ),
+    (
+        "String",
+        Literal(
+            String,
+        ),
+    ),
+    (
+        "Bool",
+        Literal(
+            Bool,
+        ),
+    ),
+    (
+        "Unit",
+        Literal(
+            Unit,
+        ),
+    ),
+]
