@@ -1,0 +1,176 @@
+---
+source: crates/trestle/tests/corpus.rs
+assertion_line: 138
+expression: analysed
+---
+TypeCheckedProgram {
+    expressions: [
+        TypeCheckedExpression {
+            kind: FunctionInvocation {
+                function: TypeCheckedExpression {
+                    kind: Var(
+                        BindingId(
+                            0,
+                        ),
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            78,
+                        ),
+                        length: 6,
+                    },
+                    ty: Fn {
+                        parameter: Some(
+                            Literal(
+                                String,
+                            ),
+                        ),
+                        return_type: Fn {
+                            parameter: Some(
+                                Literal(
+                                    String,
+                                ),
+                            ),
+                            return_type: Literal(
+                                String,
+                            ),
+                        },
+                    },
+                },
+                arguments: [
+                    TypeCheckedExpression {
+                        kind: Literal(
+                            String(
+                                "a",
+                            ),
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                85,
+                            ),
+                            length: 3,
+                        },
+                        ty: Literal(
+                            String,
+                        ),
+                    },
+                    TypeCheckedExpression {
+                        kind: Literal(
+                            String(
+                                "b",
+                            ),
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                90,
+                            ),
+                            length: 3,
+                        },
+                        ty: Literal(
+                            String,
+                        ),
+                    },
+                ],
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    78,
+                ),
+                length: 16,
+            },
+            ty: Literal(
+                String,
+            ),
+        },
+    ],
+    bindings: [
+        TypedBinding {
+            name: "concat",
+            ty: Fn {
+                parameter: Some(
+                    Literal(
+                        String,
+                    ),
+                ),
+                return_type: Fn {
+                    parameter: Some(
+                        Literal(
+                            String,
+                        ),
+                    ),
+                    return_type: Literal(
+                        String,
+                    ),
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+    ],
+    type_bindings: [
+        TypedBinding {
+            name: "Int",
+            ty: Literal(
+                Int,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Float",
+            ty: Literal(
+                Float,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "String",
+            ty: Literal(
+                String,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Bool",
+            ty: Literal(
+                Bool,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Unit",
+            ty: Literal(
+                Unit,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+    ],
+}

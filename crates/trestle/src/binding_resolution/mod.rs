@@ -18,8 +18,8 @@ use crate::{
         },
         scope::{Scope, TypeBindingScopeEntry, VariableBindingScopeEntry},
     },
+    builtin,
     parse::ast::{self, Expression, ExpressionKind, Literal, Param},
-    prelude,
 };
 
 pub use binding_resolved::{
@@ -43,20 +43,63 @@ pub fn resolve(
         var_binding_arena: VariableBindingArena::new(),
     };
 
-    let mut scope = prelude::type_names().fold(Scope::new(), |scope, name| {
-        let binding = resolve_context.type_binding_arena.extend(ResolvedBinding {
-            name: name.to_string(),
-            span: prelude::prelude_span(),
+    let scope = create_scope_with_builtins(&mut resolve_context);
+
+    let (expressions, errors) = resolve_bindings_of_program(program, &mut resolve_context, scope);
+
+    match errors.is_empty() {
+        true => Ok(BindingResolvedProgram {
+            expressions,
+            bindings: resolve_context.var_binding_arena.into_vec(),
+            type_bindings: resolve_context.type_binding_arena.into_vec(),
+        }),
+
+        false => Err(errors),
+    }
+}
+
+fn create_scope_with_builtins(resolve_context: &mut ResolveContext) -> Scope {
+    // Register the names of the literals in the type binding
+    let scope_with_builtin_literals =
+        builtin::builtin_literals_type_names().fold(Scope::new(), |scope, name| {
+            let binding = resolve_context.type_binding_arena.extend(ResolvedBinding {
+                name: name.to_string(),
+                span: builtin::prelude_span(),
+            });
+
+            scope.extend_type(TypeBindingScopeEntry {
+                name: name.to_string(),
+                binding,
+            })
         });
 
-        scope.extend_type(TypeBindingScopeEntry {
-            name: name.to_string(),
-            binding,
-        })
-    });
+    // Register the names of the builtin values in the variable binding.
+    let scope = builtin::BUILTIN_FUNCTIONS.iter().enumerate().fold(
+        scope_with_builtin_literals,
+        |scope, (index, builtin_function)| {
+            let binding = resolve_context.var_binding_arena.extend(ResolvedBinding {
+                name: builtin_function.name.to_string(),
+                span: builtin::prelude_span(),
+            });
+            // Type inference seeds builtin types by index, relying on this.
+            debug_assert_eq!(binding.0, index, "builtins must take the first binding ids");
+
+            scope.extend_variable(VariableBindingScopeEntry {
+                name: builtin_function.name.to_string(),
+                binding,
+            })
+        },
+    );
+    scope
+}
+
+fn resolve_bindings_of_program(
+    program: ast::ParsedProgram,
+    resolve_context: &mut ResolveContext,
+    mut scope: Scope,
+) -> (Vec<ResolvedExpression>, Vec<BindingResolutionError>) {
     let mut expressions = Vec::new();
     let mut errors = Vec::new();
-
     let mut declared: HashMap<String, SourceSpan> = HashMap::new();
 
     for expression in program.expressions {
@@ -76,7 +119,7 @@ pub fn resolve(
             }
         }
 
-        match resolve_expression(expression, &scope, &mut resolve_context) {
+        match resolve_expression(expression, &scope, resolve_context) {
             Ok((resolved, next_scope)) => {
                 expressions.push(resolved);
                 scope = next_scope;
@@ -85,14 +128,7 @@ pub fn resolve(
         }
     }
 
-    match errors.is_empty() {
-        true => Ok(BindingResolvedProgram {
-            expressions,
-            bindings: resolve_context.var_binding_arena.into_vec(),
-            type_bindings: resolve_context.type_binding_arena.into_vec(),
-        }),
-        false => Err(errors),
-    }
+    (expressions, errors)
 }
 
 fn bind_let(
@@ -466,7 +502,7 @@ mod tests {
         assert_eq!(resolved.bindings[0].name, "a");
         assert_eq!(
             resolved.type_bindings.len(),
-            prelude::PRELUDE_TYPES.len(),
+            builtin::BUILTIN_LITERALS.len(),
             "an annotation mentioning a prelude type mints no new type binding"
         );
     }
@@ -507,7 +543,7 @@ mod tests {
         let resolved = resolve_src("type Alias = Int").expect("a builtin type name resolves");
 
         let int_id = TypeBindingId(
-            prelude::type_names()
+            builtin::builtin_literals_type_names()
                 .position(|name| name == "Int")
                 .expect("`Int` is a prelude type"),
         );
@@ -543,7 +579,7 @@ mod tests {
         };
 
         assert!(
-            identifier.0 >= prelude::PRELUDE_TYPES.len(),
+            identifier.0 >= builtin::BUILTIN_LITERALS.len(),
             "the shadowing declaration mints an id past the prelude's"
         );
         assert_eq!(

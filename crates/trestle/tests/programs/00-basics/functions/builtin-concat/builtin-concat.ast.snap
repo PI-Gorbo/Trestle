@@ -1,0 +1,58 @@
+---
+source: crates/trestle/tests/corpus.rs
+assertion_line: 129
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: FunctionInvocation {
+                function: Expression {
+                    kind: Var(
+                        "concat",
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            78,
+                        ),
+                        length: 6,
+                    },
+                },
+                arguments: [
+                    Expression {
+                        kind: Literal(
+                            String(
+                                "a",
+                            ),
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                85,
+                            ),
+                            length: 3,
+                        },
+                    },
+                    Expression {
+                        kind: Literal(
+                            String(
+                                "b",
+                            ),
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                90,
+                            ),
+                            length: 3,
+                        },
+                    },
+                ],
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    78,
+                ),
+                length: 16,
+            },
+        },
+    ],
+}

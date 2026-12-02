@@ -8,18 +8,11 @@ use std::rc::Rc;
 use miette::SourceSpan;
 
 use crate::binding_resolution::BindingId;
+use crate::builtin::BuiltinFunctionValue;
 use crate::parse::ast::{BinaryOp, UnaryOp};
 use crate::type_check::typed_ast::{
-    self, ExpressionKind, Type, TypeCheckedExpression, TypeCheckedLiteral, TypeCheckedProgram,
+    self, ExpressionKind, TypeCheckedExpression, TypeCheckedLiteral, TypeCheckedProgram,
 };
-
-#[derive(Debug, Clone)]
-pub struct BuiltInFunctionValue {
-    pub name: &'static str,
-    pub num_args: usize,
-    pub ty: fn() -> Type,
-    pub implementation: fn(&[Value]) -> Value,
-}
 
 #[derive(Debug, Clone)]
 pub enum Value {
@@ -35,7 +28,7 @@ pub enum Value {
         self_binding: Option<BindingId>,
     },
     BuiltInFunction {
-        value: BuiltInFunctionValue,
+        value: BuiltinFunctionValue,
         args: Vec<Value>,
     },
 }

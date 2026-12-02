@@ -490,6 +490,19 @@ trsl_test!(
     [ast, analyse, eval]
 );
 
+trsl_test!(
+    basics_functions_builtin_concat,
+    "00-basics/functions/builtin-concat/builtin-concat.trsl",
+    // Add `eval` once the evaluator seeds and applies builtins.
+    [ast, analyse, eval]
+);
+
+trsl_test!(
+    basics_functions_builtin_concat_wrong_arg,
+    "00-basics/functions/builtin-concat-wrong-arg/builtin-concat-wrong-arg.trsl",
+    [ast, error]
+);
+
 // ── conditionals ──────────────────────────────────────────
 // `if` is threaded end-to-end: it parses into the AST, resolves in
 // `binding_resolution`, and type-checks in `type_check`.

@@ -10,6 +10,7 @@ use crate::binding_resolution::{
     BindingId, ResolvedBinding, ResolvedExpression, ResolvedExpressionKind, ResolvedLambda,
     ResolvedLiteral,
 };
+use crate::builtin::{BUILTIN_FUNCTIONS, BUILTIN_LITERALS};
 use crate::parse::ast::{BinaryOp, UnaryOp};
 use crate::type_check::binding_table::{Scheme, TypeBindingToTypeMap};
 use crate::type_check::typed_ast::{RecordTail, TypeVarId};
@@ -20,7 +21,6 @@ use super::typed_ast::{
     ExpressionKind, Lambda, Literal, Param, Type, TypeCheckedExpression, TypeCheckedLiteral,
 };
 use super::unification::UnificationMap;
-use crate::prelude::PRELUDE_TYPES;
 
 #[derive(Debug, Clone, PartialEq, Copy, PartialOrd, Ord, Eq)]
 pub struct LetGeneralisationLevel(usize);
@@ -42,7 +42,7 @@ impl<'a> InferenceCtx<'a> {
     pub(super) fn new(bindings: &'a [ResolvedBinding], type_binding_count: usize) -> Self {
         InferenceCtx {
             bindings,
-            variable_env: BindingToTypeMap::new(bindings.len()),
+            variable_env: create_variable_env_with_builtins(bindings.len()),
             type_env: create_type_env_with_prelude_types(type_binding_count),
             unification_map: UnificationMap::new(),
             let_level: LetGeneralisationLevel::new(),
@@ -597,19 +597,26 @@ fn instantiate_scheme(
 fn create_type_env_with_prelude_types(
     type_binding_count: usize,
 ) -> super::binding_table::GenericTypeMap<TypeBindingId, Type> {
-    debug_assert!(
-        type_binding_count >= PRELUDE_TYPES.len(),
-        "resolve seeds the prelude before any user declaration"
-    );
-
-    let type_env = PRELUDE_TYPES.iter().enumerate().fold(
+    let type_env = BUILTIN_LITERALS.iter().enumerate().fold(
         TypeBindingToTypeMap::new(type_binding_count),
-        |mut env, (index, prelude_type)| {
-            env.set(TypeBindingId(index), prelude_type.ty.clone());
+        |mut env, (index, builtin_literal)| {
+            env.set(TypeBindingId(index), builtin_literal.ty.clone());
             env
         },
     );
+
     type_env
+}
+
+// Builtin functions are resolved first, in order, so BindingId(i) is BUILTIN_FUNCTIONS[i].
+fn create_variable_env_with_builtins(binding_count: usize) -> BindingToTypeMap {
+    BUILTIN_FUNCTIONS.iter().enumerate().fold(
+        BindingToTypeMap::new(binding_count),
+        |mut env, (index, builtin_function)| {
+            env.set(BindingId(index), Scheme::monomorphic((builtin_function.ty)()));
+            env
+        },
+    )
 }
 
 // fn generalise(

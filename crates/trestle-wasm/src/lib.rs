@@ -38,9 +38,9 @@ use pest::Parser as _;
 use wasm_bindgen::prelude::*;
 
 use trestle::AnalysisError;
+use trestle::builtin::prelude_span;
 use trestle::parse::ast::ParsedProgram;
 use trestle::parse::{Rule, TrestleParser, build_program};
-use trestle::prelude::prelude_span;
 use trestle::type_check::TypeCheckedProgram;
 use trestle::type_check::typed_ast::TypedBinding;
 

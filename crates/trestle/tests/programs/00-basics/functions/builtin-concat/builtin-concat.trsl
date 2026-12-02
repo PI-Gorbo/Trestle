@@ -1,0 +1,3 @@
+// `concat` is a builtin: String -> String -> String, no declaration needed.
+
+concat("a", "b")

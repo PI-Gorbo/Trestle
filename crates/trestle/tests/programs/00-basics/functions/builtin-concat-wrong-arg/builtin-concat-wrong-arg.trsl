@@ -1,0 +1,3 @@
+// `concat` takes Strings, so passing an Int is a type error.
+
+concat(1, "b")

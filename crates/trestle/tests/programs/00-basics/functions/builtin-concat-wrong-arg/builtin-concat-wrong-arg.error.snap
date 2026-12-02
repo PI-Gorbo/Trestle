@@ -1,0 +1,23 @@
+---
+source: crates/trestle/tests/corpus.rs
+assertion_line: 158
+expression: errors
+---
+TypeCheck(
+    [
+        TypeMismatch {
+            expected: Literal(
+                String,
+            ),
+            found: Literal(
+                Int,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    70,
+                ),
+                length: 1,
+            },
+        },
+    ],
+)
