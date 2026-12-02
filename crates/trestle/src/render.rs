@@ -77,6 +77,20 @@ fn write_value(out: &mut String, value: &Value) {
             );
             out.push('>');
         }
+        Value::BuiltInFunction { value, args: _ } => {
+            let builtin_type = (value.ty)();
+            if let Type::Fn {
+                parameter,
+                return_type,
+            } = builtin_type
+            {
+                out.push_str("<closure: ");
+                write_function_type(out, &mut Vec::new(), parameter.as_deref(), &return_type);
+                out.push('>');
+            } else {
+                unreachable!("type-check")
+            }
+        }
     }
 }
 

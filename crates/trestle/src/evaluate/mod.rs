@@ -10,8 +10,16 @@ use miette::SourceSpan;
 use crate::binding_resolution::BindingId;
 use crate::parse::ast::{BinaryOp, UnaryOp};
 use crate::type_check::typed_ast::{
-    self, ExpressionKind, TypeCheckedExpression, TypeCheckedLiteral, TypeCheckedProgram,
+    self, ExpressionKind, Type, TypeCheckedExpression, TypeCheckedLiteral, TypeCheckedProgram,
 };
+
+#[derive(Debug, Clone)]
+pub struct BuiltInFunctionValue {
+    pub name: &'static str,
+    pub num_args: usize,
+    pub ty: fn() -> Type,
+    pub implementation: fn(&[Value]) -> Value,
+}
 
 #[derive(Debug, Clone)]
 pub enum Value {
@@ -25,6 +33,10 @@ pub enum Value {
         lambda: Rc<typed_ast::Lambda>,
         env: Environment,
         self_binding: Option<BindingId>,
+    },
+    BuiltInFunction {
+        value: BuiltInFunctionValue,
+        args: Vec<Value>,
     },
 }
 
@@ -155,12 +167,12 @@ fn eval_expr(env: &mut Environment, expr: &TypeCheckedExpression) -> Result<Valu
             function,
             arguments,
         } => {
-            let evaluated_funciton = eval_expr(env, function)?;
+            let evaluated_function = eval_expr(env, function)?;
 
             if arguments.is_empty() {
-                if let Value::Closure { lambda, .. } = &evaluated_funciton {
+                if let Value::Closure { lambda, .. } = &evaluated_function {
                     if lambda.parameter.is_none() {
-                        return Ok(apply(evaluated_funciton, None, function.span)?);
+                        return Ok(apply(evaluated_function, None, function.span)?);
                     }
                 }
             }
@@ -168,10 +180,10 @@ fn eval_expr(env: &mut Environment, expr: &TypeCheckedExpression) -> Result<Valu
             let applied_function_result =
                 arguments
                     .iter()
-                    .try_fold(evaluated_funciton, |evaluated_funciton, arg| {
+                    .try_fold(evaluated_function, |evaluated_function, arg| {
                         let evaluated_arg = eval_expr(env, arg)?;
                         Ok(apply(
-                            evaluated_funciton,
+                            evaluated_function,
                             Some(evaluated_arg),
                             function.span,
                         )?)
