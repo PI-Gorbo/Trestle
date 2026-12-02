@@ -1,0 +1,663 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: analysed
+---
+TypeCheckedProgram {
+    expressions: [
+        TypeCheckedExpression {
+            kind: Let {
+                binding: BindingId(
+                    0,
+                ),
+                value: TypeCheckedExpression {
+                    kind: FunctionInvocation {
+                        function: TypeCheckedExpression {
+                            kind: Var(
+                                BindingId(
+                                    builtin float_to_int,
+                                ),
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    71,
+                                ),
+                                length: 12,
+                            },
+                            ty: Fn {
+                                parameter: Some(
+                                    Literal(
+                                        Float,
+                                    ),
+                                ),
+                                return_type: Literal(
+                                    Int,
+                                ),
+                            },
+                        },
+                        arguments: [
+                            TypeCheckedExpression {
+                                kind: FunctionInvocation {
+                                    function: TypeCheckedExpression {
+                                        kind: Var(
+                                            BindingId(
+                                                builtin int_to_float,
+                                            ),
+                                        ),
+                                        span: SourceSpan {
+                                            offset: SourceOffset(
+                                                84,
+                                            ),
+                                            length: 12,
+                                        },
+                                        ty: Fn {
+                                            parameter: Some(
+                                                Literal(
+                                                    Int,
+                                                ),
+                                            ),
+                                            return_type: Literal(
+                                                Float,
+                                            ),
+                                        },
+                                    },
+                                    arguments: [
+                                        TypeCheckedExpression {
+                                            kind: Literal(
+                                                Int(
+                                                    42,
+                                                ),
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    97,
+                                                ),
+                                                length: 2,
+                                            },
+                                            ty: Literal(
+                                                Int,
+                                            ),
+                                        },
+                                    ],
+                                },
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        84,
+                                    ),
+                                    length: 16,
+                                },
+                                ty: Literal(
+                                    Float,
+                                ),
+                            },
+                        ],
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            71,
+                        ),
+                        length: 30,
+                    },
+                    ty: Literal(
+                        Int,
+                    ),
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    63,
+                ),
+                length: 39,
+            },
+            ty: Unit,
+        },
+        TypeCheckedExpression {
+            kind: Let {
+                binding: BindingId(
+                    1,
+                ),
+                value: TypeCheckedExpression {
+                    kind: FunctionInvocation {
+                        function: TypeCheckedExpression {
+                            kind: Var(
+                                BindingId(
+                                    builtin string_length,
+                                ),
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    112,
+                                ),
+                                length: 13,
+                            },
+                            ty: Fn {
+                                parameter: Some(
+                                    Literal(
+                                        String,
+                                    ),
+                                ),
+                                return_type: Literal(
+                                    Int,
+                                ),
+                            },
+                        },
+                        arguments: [
+                            TypeCheckedExpression {
+                                kind: Literal(
+                                    String(
+                                        "héllo",
+                                    ),
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        126,
+                                    ),
+                                    length: 8,
+                                },
+                                ty: Literal(
+                                    String,
+                                ),
+                            },
+                        ],
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            112,
+                        ),
+                        length: 23,
+                    },
+                    ty: Literal(
+                        Int,
+                    ),
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    102,
+                ),
+                length: 34,
+            },
+            ty: Unit,
+        },
+        TypeCheckedExpression {
+            kind: Let {
+                binding: BindingId(
+                    2,
+                ),
+                value: TypeCheckedExpression {
+                    kind: FunctionInvocation {
+                        function: TypeCheckedExpression {
+                            kind: Var(
+                                BindingId(
+                                    builtin bool_to_string,
+                                ),
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    147,
+                                ),
+                                length: 14,
+                            },
+                            ty: Fn {
+                                parameter: Some(
+                                    Literal(
+                                        Bool,
+                                    ),
+                                ),
+                                return_type: Literal(
+                                    String,
+                                ),
+                            },
+                        },
+                        arguments: [
+                            TypeCheckedExpression {
+                                kind: Literal(
+                                    Bool(
+                                        true,
+                                    ),
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        162,
+                                    ),
+                                    length: 4,
+                                },
+                                ty: Literal(
+                                    Bool,
+                                ),
+                            },
+                        ],
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            147,
+                        ),
+                        length: 20,
+                    },
+                    ty: Literal(
+                        String,
+                    ),
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    136,
+                ),
+                length: 33,
+            },
+            ty: Unit,
+        },
+        TypeCheckedExpression {
+            kind: FunctionInvocation {
+                function: TypeCheckedExpression {
+                    kind: Var(
+                        BindingId(
+                            builtin concat,
+                        ),
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            169,
+                        ),
+                        length: 6,
+                    },
+                    ty: Fn {
+                        parameter: Some(
+                            Literal(
+                                String,
+                            ),
+                        ),
+                        return_type: Fn {
+                            parameter: Some(
+                                Literal(
+                                    String,
+                                ),
+                            ),
+                            return_type: Literal(
+                                String,
+                            ),
+                        },
+                    },
+                },
+                arguments: [
+                    TypeCheckedExpression {
+                        kind: FunctionInvocation {
+                            function: TypeCheckedExpression {
+                                kind: Var(
+                                    BindingId(
+                                        builtin int_to_string,
+                                    ),
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        176,
+                                    ),
+                                    length: 13,
+                                },
+                                ty: Fn {
+                                    parameter: Some(
+                                        Literal(
+                                            Int,
+                                        ),
+                                    ),
+                                    return_type: Literal(
+                                        String,
+                                    ),
+                                },
+                            },
+                            arguments: [
+                                TypeCheckedExpression {
+                                    kind: Var(
+                                        BindingId(
+                                            0,
+                                        ),
+                                    ),
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            190,
+                                        ),
+                                        length: 1,
+                                    },
+                                    ty: Literal(
+                                        Int,
+                                    ),
+                                },
+                            ],
+                        },
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                176,
+                            ),
+                            length: 16,
+                        },
+                        ty: Literal(
+                            String,
+                        ),
+                    },
+                    TypeCheckedExpression {
+                        kind: FunctionInvocation {
+                            function: TypeCheckedExpression {
+                                kind: Var(
+                                    BindingId(
+                                        builtin concat,
+                                    ),
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        194,
+                                    ),
+                                    length: 6,
+                                },
+                                ty: Fn {
+                                    parameter: Some(
+                                        Literal(
+                                            String,
+                                        ),
+                                    ),
+                                    return_type: Fn {
+                                        parameter: Some(
+                                            Literal(
+                                                String,
+                                            ),
+                                        ),
+                                        return_type: Literal(
+                                            String,
+                                        ),
+                                    },
+                                },
+                            },
+                            arguments: [
+                                TypeCheckedExpression {
+                                    kind: FunctionInvocation {
+                                        function: TypeCheckedExpression {
+                                            kind: Var(
+                                                BindingId(
+                                                    builtin float_to_string,
+                                                ),
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    201,
+                                                ),
+                                                length: 15,
+                                            },
+                                            ty: Fn {
+                                                parameter: Some(
+                                                    Literal(
+                                                        Float,
+                                                    ),
+                                                ),
+                                                return_type: Literal(
+                                                    String,
+                                                ),
+                                            },
+                                        },
+                                        arguments: [
+                                            TypeCheckedExpression {
+                                                kind: Literal(
+                                                    Float(
+                                                        2.5,
+                                                    ),
+                                                ),
+                                                span: SourceSpan {
+                                                    offset: SourceOffset(
+                                                        217,
+                                                    ),
+                                                    length: 3,
+                                                },
+                                                ty: Literal(
+                                                    Float,
+                                                ),
+                                            },
+                                        ],
+                                    },
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            201,
+                                        ),
+                                        length: 20,
+                                    },
+                                    ty: Literal(
+                                        String,
+                                    ),
+                                },
+                                TypeCheckedExpression {
+                                    kind: FunctionInvocation {
+                                        function: TypeCheckedExpression {
+                                            kind: Var(
+                                                BindingId(
+                                                    builtin concat,
+                                                ),
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    223,
+                                                ),
+                                                length: 6,
+                                            },
+                                            ty: Fn {
+                                                parameter: Some(
+                                                    Literal(
+                                                        String,
+                                                    ),
+                                                ),
+                                                return_type: Fn {
+                                                    parameter: Some(
+                                                        Literal(
+                                                            String,
+                                                        ),
+                                                    ),
+                                                    return_type: Literal(
+                                                        String,
+                                                    ),
+                                                },
+                                            },
+                                        },
+                                        arguments: [
+                                            TypeCheckedExpression {
+                                                kind: FunctionInvocation {
+                                                    function: TypeCheckedExpression {
+                                                        kind: Var(
+                                                            BindingId(
+                                                                builtin int_to_string,
+                                                            ),
+                                                        ),
+                                                        span: SourceSpan {
+                                                            offset: SourceOffset(
+                                                                230,
+                                                            ),
+                                                            length: 13,
+                                                        },
+                                                        ty: Fn {
+                                                            parameter: Some(
+                                                                Literal(
+                                                                    Int,
+                                                                ),
+                                                            ),
+                                                            return_type: Literal(
+                                                                String,
+                                                            ),
+                                                        },
+                                                    },
+                                                    arguments: [
+                                                        TypeCheckedExpression {
+                                                            kind: Var(
+                                                                BindingId(
+                                                                    1,
+                                                                ),
+                                                            ),
+                                                            span: SourceSpan {
+                                                                offset: SourceOffset(
+                                                                    244,
+                                                                ),
+                                                                length: 3,
+                                                            },
+                                                            ty: Literal(
+                                                                Int,
+                                                            ),
+                                                        },
+                                                    ],
+                                                },
+                                                span: SourceSpan {
+                                                    offset: SourceOffset(
+                                                        230,
+                                                    ),
+                                                    length: 18,
+                                                },
+                                                ty: Literal(
+                                                    String,
+                                                ),
+                                            },
+                                            TypeCheckedExpression {
+                                                kind: Var(
+                                                    BindingId(
+                                                        2,
+                                                    ),
+                                                ),
+                                                span: SourceSpan {
+                                                    offset: SourceOffset(
+                                                        250,
+                                                    ),
+                                                    length: 4,
+                                                },
+                                                ty: Literal(
+                                                    String,
+                                                ),
+                                            },
+                                        ],
+                                    },
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            223,
+                                        ),
+                                        length: 32,
+                                    },
+                                    ty: Literal(
+                                        String,
+                                    ),
+                                },
+                            ],
+                        },
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                194,
+                            ),
+                            length: 62,
+                        },
+                        ty: Literal(
+                            String,
+                        ),
+                    },
+                ],
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    169,
+                ),
+                length: 88,
+            },
+            ty: Literal(
+                String,
+            ),
+        },
+    ],
+    bindings: [
+        TypedBinding {
+            name: "n",
+            ty: Literal(
+                Int,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    63,
+                ),
+                length: 39,
+            },
+        },
+        TypedBinding {
+            name: "len",
+            ty: Literal(
+                Int,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    102,
+                ),
+                length: 34,
+            },
+        },
+        TypedBinding {
+            name: "flag",
+            ty: Literal(
+                String,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    136,
+                ),
+                length: 33,
+            },
+        },
+    ],
+    type_bindings: [
+        TypedBinding {
+            name: "Int",
+            ty: Literal(
+                Int,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Float",
+            ty: Literal(
+                Float,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "String",
+            ty: Literal(
+                String,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Bool",
+            ty: Literal(
+                Bool,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Unit",
+            ty: Literal(
+                Unit,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+    ],
+}

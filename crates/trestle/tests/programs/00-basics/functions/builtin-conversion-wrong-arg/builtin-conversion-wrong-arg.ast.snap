@@ -1,0 +1,44 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: FunctionInvocation {
+                function: Expression {
+                    kind: Var(
+                        "int_to_string",
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            71,
+                        ),
+                        length: 13,
+                    },
+                },
+                arguments: [
+                    Expression {
+                        kind: Literal(
+                            String(
+                                "x",
+                            ),
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                85,
+                            ),
+                            length: 3,
+                        },
+                    },
+                ],
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    71,
+                ),
+                length: 18,
+            },
+        },
+    ],
+}

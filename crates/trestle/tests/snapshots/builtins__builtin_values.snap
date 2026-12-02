@@ -9,4 +9,46 @@ expression: values
         2,
         [],
     ),
+    (
+        1,
+        "print",
+        1,
+        [],
+    ),
+    (
+        2,
+        "int_to_string",
+        1,
+        [],
+    ),
+    (
+        3,
+        "float_to_string",
+        1,
+        [],
+    ),
+    (
+        4,
+        "bool_to_string",
+        1,
+        [],
+    ),
+    (
+        5,
+        "int_to_float",
+        1,
+        [],
+    ),
+    (
+        6,
+        "float_to_int",
+        1,
+        [],
+    ),
+    (
+        7,
+        "string_length",
+        1,
+        [],
+    ),
 ]

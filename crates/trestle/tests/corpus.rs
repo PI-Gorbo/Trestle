@@ -577,6 +577,24 @@ trsl_test!(
     [ast, error]
 );
 
+trsl_test!(
+    basics_functions_builtin_print,
+    "00-basics/functions/builtin-print/builtin-print.trsl",
+    [ast, analyse, eval]
+);
+
+trsl_test!(
+    basics_functions_builtin_conversions,
+    "00-basics/functions/builtin-conversions/builtin-conversions.trsl",
+    [ast, analyse, eval]
+);
+
+trsl_test!(
+    basics_functions_builtin_conversion_wrong_arg,
+    "00-basics/functions/builtin-conversion-wrong-arg/builtin-conversion-wrong-arg.trsl",
+    [ast, error]
+);
+
 // ── conditionals ──────────────────────────────────────────
 // `if` is threaded end-to-end: it parses into the AST, resolves in
 // `binding_resolution`, and type-checks in `type_check`.

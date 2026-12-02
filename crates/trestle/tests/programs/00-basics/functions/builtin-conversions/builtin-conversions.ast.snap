@@ -1,0 +1,377 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: Let {
+                name: "n",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        67,
+                    ),
+                    length: 1,
+                },
+                type_dec: None,
+                value: Expression {
+                    kind: FunctionInvocation {
+                        function: Expression {
+                            kind: Var(
+                                "float_to_int",
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    71,
+                                ),
+                                length: 12,
+                            },
+                        },
+                        arguments: [
+                            Expression {
+                                kind: FunctionInvocation {
+                                    function: Expression {
+                                        kind: Var(
+                                            "int_to_float",
+                                        ),
+                                        span: SourceSpan {
+                                            offset: SourceOffset(
+                                                84,
+                                            ),
+                                            length: 12,
+                                        },
+                                    },
+                                    arguments: [
+                                        Expression {
+                                            kind: Literal(
+                                                Int(
+                                                    42,
+                                                ),
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    97,
+                                                ),
+                                                length: 2,
+                                            },
+                                        },
+                                    ],
+                                },
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        84,
+                                    ),
+                                    length: 16,
+                                },
+                            },
+                        ],
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            71,
+                        ),
+                        length: 30,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    63,
+                ),
+                length: 39,
+            },
+        },
+        Expression {
+            kind: Let {
+                name: "len",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        106,
+                    ),
+                    length: 3,
+                },
+                type_dec: None,
+                value: Expression {
+                    kind: FunctionInvocation {
+                        function: Expression {
+                            kind: Var(
+                                "string_length",
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    112,
+                                ),
+                                length: 13,
+                            },
+                        },
+                        arguments: [
+                            Expression {
+                                kind: Literal(
+                                    String(
+                                        "héllo",
+                                    ),
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        126,
+                                    ),
+                                    length: 8,
+                                },
+                            },
+                        ],
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            112,
+                        ),
+                        length: 23,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    102,
+                ),
+                length: 34,
+            },
+        },
+        Expression {
+            kind: Let {
+                name: "flag",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        140,
+                    ),
+                    length: 4,
+                },
+                type_dec: None,
+                value: Expression {
+                    kind: FunctionInvocation {
+                        function: Expression {
+                            kind: Var(
+                                "bool_to_string",
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    147,
+                                ),
+                                length: 14,
+                            },
+                        },
+                        arguments: [
+                            Expression {
+                                kind: Literal(
+                                    Bool(
+                                        true,
+                                    ),
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        162,
+                                    ),
+                                    length: 4,
+                                },
+                            },
+                        ],
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            147,
+                        ),
+                        length: 20,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    136,
+                ),
+                length: 33,
+            },
+        },
+        Expression {
+            kind: FunctionInvocation {
+                function: Expression {
+                    kind: Var(
+                        "concat",
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            169,
+                        ),
+                        length: 6,
+                    },
+                },
+                arguments: [
+                    Expression {
+                        kind: FunctionInvocation {
+                            function: Expression {
+                                kind: Var(
+                                    "int_to_string",
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        176,
+                                    ),
+                                    length: 13,
+                                },
+                            },
+                            arguments: [
+                                Expression {
+                                    kind: Var(
+                                        "n",
+                                    ),
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            190,
+                                        ),
+                                        length: 1,
+                                    },
+                                },
+                            ],
+                        },
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                176,
+                            ),
+                            length: 16,
+                        },
+                    },
+                    Expression {
+                        kind: FunctionInvocation {
+                            function: Expression {
+                                kind: Var(
+                                    "concat",
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        194,
+                                    ),
+                                    length: 6,
+                                },
+                            },
+                            arguments: [
+                                Expression {
+                                    kind: FunctionInvocation {
+                                        function: Expression {
+                                            kind: Var(
+                                                "float_to_string",
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    201,
+                                                ),
+                                                length: 15,
+                                            },
+                                        },
+                                        arguments: [
+                                            Expression {
+                                                kind: Literal(
+                                                    Float(
+                                                        2.5,
+                                                    ),
+                                                ),
+                                                span: SourceSpan {
+                                                    offset: SourceOffset(
+                                                        217,
+                                                    ),
+                                                    length: 3,
+                                                },
+                                            },
+                                        ],
+                                    },
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            201,
+                                        ),
+                                        length: 20,
+                                    },
+                                },
+                                Expression {
+                                    kind: FunctionInvocation {
+                                        function: Expression {
+                                            kind: Var(
+                                                "concat",
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    223,
+                                                ),
+                                                length: 6,
+                                            },
+                                        },
+                                        arguments: [
+                                            Expression {
+                                                kind: FunctionInvocation {
+                                                    function: Expression {
+                                                        kind: Var(
+                                                            "int_to_string",
+                                                        ),
+                                                        span: SourceSpan {
+                                                            offset: SourceOffset(
+                                                                230,
+                                                            ),
+                                                            length: 13,
+                                                        },
+                                                    },
+                                                    arguments: [
+                                                        Expression {
+                                                            kind: Var(
+                                                                "len",
+                                                            ),
+                                                            span: SourceSpan {
+                                                                offset: SourceOffset(
+                                                                    244,
+                                                                ),
+                                                                length: 3,
+                                                            },
+                                                        },
+                                                    ],
+                                                },
+                                                span: SourceSpan {
+                                                    offset: SourceOffset(
+                                                        230,
+                                                    ),
+                                                    length: 18,
+                                                },
+                                            },
+                                            Expression {
+                                                kind: Var(
+                                                    "flag",
+                                                ),
+                                                span: SourceSpan {
+                                                    offset: SourceOffset(
+                                                        250,
+                                                    ),
+                                                    length: 4,
+                                                },
+                                            },
+                                        ],
+                                    },
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            223,
+                                        ),
+                                        length: 32,
+                                    },
+                                },
+                            ],
+                        },
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                194,
+                            ),
+                            length: 62,
+                        },
+                    },
+                ],
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    169,
+                ),
+                length: 88,
+            },
+        },
+    ],
+}

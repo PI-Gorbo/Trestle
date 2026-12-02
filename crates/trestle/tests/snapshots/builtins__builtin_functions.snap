@@ -24,4 +24,102 @@ expression: functions
             },
         },
     ),
+    (
+        "print",
+        1,
+        Fn {
+            parameter: Some(
+                Literal(
+                    String,
+                ),
+            ),
+            return_type: Literal(
+                Unit,
+            ),
+        },
+    ),
+    (
+        "int_to_string",
+        1,
+        Fn {
+            parameter: Some(
+                Literal(
+                    Int,
+                ),
+            ),
+            return_type: Literal(
+                String,
+            ),
+        },
+    ),
+    (
+        "float_to_string",
+        1,
+        Fn {
+            parameter: Some(
+                Literal(
+                    Float,
+                ),
+            ),
+            return_type: Literal(
+                String,
+            ),
+        },
+    ),
+    (
+        "bool_to_string",
+        1,
+        Fn {
+            parameter: Some(
+                Literal(
+                    Bool,
+                ),
+            ),
+            return_type: Literal(
+                String,
+            ),
+        },
+    ),
+    (
+        "int_to_float",
+        1,
+        Fn {
+            parameter: Some(
+                Literal(
+                    Int,
+                ),
+            ),
+            return_type: Literal(
+                Float,
+            ),
+        },
+    ),
+    (
+        "float_to_int",
+        1,
+        Fn {
+            parameter: Some(
+                Literal(
+                    Float,
+                ),
+            ),
+            return_type: Literal(
+                Int,
+            ),
+        },
+    ),
+    (
+        "string_length",
+        1,
+        Fn {
+            parameter: Some(
+                Literal(
+                    String,
+                ),
+            ),
+            return_type: Literal(
+                Int,
+            ),
+        },
+    ),
 ]

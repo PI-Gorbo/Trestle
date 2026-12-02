@@ -1,0 +1,7 @@
+// Conversion builtins chain into `concat` to build a String.
+
+let n = float_to_int(int_to_float(42))
+let len = string_length("héllo")
+let flag = bool_to_string(true)
+
+concat(int_to_string(n), concat(float_to_string(2.5), concat(int_to_string(len), flag)))
