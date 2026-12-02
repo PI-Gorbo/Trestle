@@ -2,99 +2,101 @@
 source: crates/trestle/tests/corpus.rs
 expression: value
 ---
-Closure {
-    lambda: Lambda {
-        parameter: Some(
-            Param {
-                binding: BindingId(
-                    0,
-                ),
-                ty: Literal(
-                    Int,
-                ),
-            },
-        ),
-        body: TypeCheckedExpression {
-            kind: Lambda(
-                Lambda {
-                    parameter: Some(
-                        Param {
-                            binding: BindingId(
-                                1,
+Closure(
+    ClosureValue {
+        lambda: Lambda {
+            parameter: Some(
+                Param {
+                    binding: BindingId(
+                        0,
+                    ),
+                    ty: Literal(
+                        Int,
+                    ),
+                },
+            ),
+            body: TypeCheckedExpression {
+                kind: Lambda(
+                    Lambda {
+                        parameter: Some(
+                            Param {
+                                binding: BindingId(
+                                    1,
+                                ),
+                                ty: Literal(
+                                    Int,
+                                ),
+                            },
+                        ),
+                        body: TypeCheckedExpression {
+                            kind: Binary(
+                                Add,
+                                TypeCheckedExpression {
+                                    kind: Var(
+                                        BindingId(
+                                            0,
+                                        ),
+                                    ),
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            309,
+                                        ),
+                                        length: 1,
+                                    },
+                                    ty: Literal(
+                                        Int,
+                                    ),
+                                },
+                                TypeCheckedExpression {
+                                    kind: Var(
+                                        BindingId(
+                                            1,
+                                        ),
+                                    ),
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            313,
+                                        ),
+                                        length: 1,
+                                    },
+                                    ty: Literal(
+                                        Int,
+                                    ),
+                                },
                             ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    309,
+                                ),
+                                length: 5,
+                            },
                             ty: Literal(
                                 Int,
                             ),
                         },
+                    },
+                ),
+                span: SourceSpan {
+                    offset: SourceOffset(
+                        287,
                     ),
-                    body: TypeCheckedExpression {
-                        kind: Binary(
-                            Add,
-                            TypeCheckedExpression {
-                                kind: Var(
-                                    BindingId(
-                                        0,
-                                    ),
-                                ),
-                                span: SourceSpan {
-                                    offset: SourceOffset(
-                                        309,
-                                    ),
-                                    length: 1,
-                                },
-                                ty: Literal(
-                                    Int,
-                                ),
-                            },
-                            TypeCheckedExpression {
-                                kind: Var(
-                                    BindingId(
-                                        1,
-                                    ),
-                                ),
-                                span: SourceSpan {
-                                    offset: SourceOffset(
-                                        313,
-                                    ),
-                                    length: 1,
-                                },
-                                ty: Literal(
-                                    Int,
-                                ),
-                            },
-                        ),
-                        span: SourceSpan {
-                            offset: SourceOffset(
-                                309,
-                            ),
-                            length: 5,
-                        },
-                        ty: Literal(
+                    length: 27,
+                },
+                ty: Fn {
+                    parameter: Some(
+                        Literal(
                             Int,
                         ),
-                    },
-                },
-            ),
-            span: SourceSpan {
-                offset: SourceOffset(
-                    287,
-                ),
-                length: 27,
-            },
-            ty: Fn {
-                parameter: Some(
-                    Literal(
+                    ),
+                    return_type: Literal(
                         Int,
                     ),
-                ),
-                return_type: Literal(
-                    Int,
-                ),
+                },
             },
         },
+        env: Environment(
+            None,
+        ),
+        self_binding: None,
     },
-    env: Environment(
-        None,
-    ),
-    self_binding: None,
-}
+)

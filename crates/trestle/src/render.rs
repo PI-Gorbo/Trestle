@@ -5,7 +5,7 @@
 
 use std::fmt::{self, Write as _};
 
-use crate::evaluate::Value;
+use crate::evaluate::{BuiltInFunction, ClosureValue, Value};
 use crate::type_check::typed_ast::{Literal, RecordTail, Type, TypeVarId};
 
 impl fmt::Display for Value {
@@ -67,7 +67,7 @@ fn write_value(out: &mut String, value: &Value) {
         // from the lambda: `Fn(parameter.ty, body.ty)`, both already resolved by the type
         // checker's substitution pass. `run` reports the type of the *top-level* value
         // alongside this one, but a closure nested inside a record has no such companion.
-        Value::Closure { lambda, .. } => {
+        Value::Closure(ClosureValue { lambda, .. }) => {
             out.push_str("<closure: ");
             write_function_type(
                 out,
@@ -77,7 +77,7 @@ fn write_value(out: &mut String, value: &Value) {
             );
             out.push('>');
         }
-        Value::BuiltInFunction { value, args: _ } => {
+        Value::BuiltInFunction(BuiltInFunction { value, args: _ }) => {
             let builtin_type = (value.ty)();
             if let Type::Fn {
                 parameter,
@@ -217,7 +217,7 @@ mod tests {
     use std::rc::Rc;
 
     use crate::binding_resolution::BindingId;
-    use crate::evaluate::{Environment, Value};
+    use crate::evaluate::{ClosureValue, Environment, Value};
     use crate::type_check::typed_ast::{
         ExpressionKind, Lambda, Literal, Param, RecordTail, Type, TypeCheckedExpression,
         TypeCheckedLiteral, TypeVarId,
@@ -238,7 +238,7 @@ mod tests {
             ty: result,
         };
 
-        Value::Closure {
+        Value::Closure(ClosureValue {
             lambda: Rc::new(Lambda {
                 parameter: parameter.map(|ty| Param {
                     binding: BindingId(0),
@@ -246,9 +246,9 @@ mod tests {
                 }),
                 body: Box::new(body),
             }),
-            env: Environment::empty(),
+            env: Environment::new_with_builtin_values(),
             self_binding: None,
-        }
+        })
     }
 
     #[test]

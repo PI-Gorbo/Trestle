@@ -90,6 +90,37 @@ fn normalise_binding_ids(debug: &str) -> String {
     out
 }
 
+/// The evaluator seeds every environment with the builtins, so they sit at the root of each
+/// closure's scope chain (and carry `fn` pointers that change per build). Cut that root off,
+/// leaving `None` as if the program's env were empty. Builtins are pinned in `tests/builtins.rs`.
+/// Expects `normalise_binding_ids` to have run, so builtin ids read `builtin <name>`.
+fn hide_builtin_scopes(debug: &str) -> String {
+    let lines: Vec<&str> = debug.lines().collect();
+    let mut out = Vec::with_capacity(lines.len());
+    let mut i = 0;
+    while i < lines.len() {
+        let line = lines[i];
+        let is_builtin_scope = line.trim() == "Some("
+            && lines.get(i + 1).map(|l| l.trim()) == Some("Scope {")
+            && lines.get(i + 2).map(|l| l.trim()) == Some("id: BindingId(")
+            && lines.get(i + 3).is_some_and(|l| l.trim().starts_with("builtin "));
+        if !is_builtin_scope {
+            out.push(line.to_string());
+            i += 1;
+            continue;
+        }
+        // Builtin N's parent is builtin N-1, so the outermost builtin `Some(` holds them all.
+        let indent = &line[..line.len() - line.trim_start().len()];
+        let close = format!("{indent})");
+        let end = (i + 1..lines.len())
+            .find(|&j| lines[j].starts_with(&close))
+            .expect("a `Some(` in `{:#?}` output closes at its own indent");
+        out.push(format!("{indent}None{}", &lines[end][close.len()..]));
+        i = end + 1;
+    }
+    out.join("\n")
+}
+
 /// A compiler stage to snapshot. Each maps to a public entry point and a
 /// snapshot-file suffix (`.ast` / `.analysed` / `.eval` / `.error`).
 enum Stage {
@@ -187,7 +218,7 @@ fn run_stage(path: &str, src: &str, stage: Stage) {
                 let value = trestle::evaluate::evaluate(analysed).unwrap_or_else(|e| {
                     panic!("failed to eval `{path}`:\n{}", render_error(path, src, e))
                 });
-                let value = normalise_binding_ids(&format!("{value:#?}"));
+                let value = hide_builtin_scopes(&normalise_binding_ids(&format!("{value:#?}")));
                 insta::assert_snapshot!(format!("{stem}.eval"), value);
             }
             // Inverse of `Analyse`: the program is *meant* to be rejected, so a success is

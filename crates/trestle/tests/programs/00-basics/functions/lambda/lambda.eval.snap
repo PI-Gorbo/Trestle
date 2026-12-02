@@ -2,37 +2,39 @@
 source: crates/trestle/tests/corpus.rs
 expression: value
 ---
-Closure {
-    lambda: Lambda {
-        parameter: Some(
-            Param {
-                binding: BindingId(
-                    0,
+Closure(
+    ClosureValue {
+        lambda: Lambda {
+            parameter: Some(
+                Param {
+                    binding: BindingId(
+                        0,
+                    ),
+                    ty: Literal(
+                        Int,
+                    ),
+                },
+            ),
+            body: TypeCheckedExpression {
+                kind: Var(
+                    BindingId(
+                        0,
+                    ),
                 ),
+                span: SourceSpan {
+                    offset: SourceOffset(
+                        147,
+                    ),
+                    length: 1,
+                },
                 ty: Literal(
                     Int,
                 ),
             },
-        ),
-        body: TypeCheckedExpression {
-            kind: Var(
-                BindingId(
-                    0,
-                ),
-            ),
-            span: SourceSpan {
-                offset: SourceOffset(
-                    147,
-                ),
-                length: 1,
-            },
-            ty: Literal(
-                Int,
-            ),
         },
+        env: Environment(
+            None,
+        ),
+        self_binding: None,
     },
-    env: Environment(
-        None,
-    ),
-    self_binding: None,
-}
+)

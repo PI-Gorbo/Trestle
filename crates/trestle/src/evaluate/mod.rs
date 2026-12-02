@@ -8,11 +8,24 @@ use std::rc::Rc;
 use miette::SourceSpan;
 
 use crate::binding_resolution::BindingId;
-use crate::builtin::BuiltinFunctionValue;
+use crate::builtin::{BUILTIN_FUNCTIONS, BuiltinFunctionValue};
 use crate::parse::ast::{BinaryOp, UnaryOp};
 use crate::type_check::typed_ast::{
     self, ExpressionKind, TypeCheckedExpression, TypeCheckedLiteral, TypeCheckedProgram,
 };
+
+#[derive(Debug, Clone)]
+pub struct ClosureValue {
+    pub lambda: Rc<typed_ast::Lambda>,
+    pub env: Environment,
+    pub self_binding: Option<BindingId>,
+}
+
+#[derive(Debug, Clone)]
+pub struct BuiltInFunction {
+    pub value: BuiltinFunctionValue,
+    pub args: Vec<Value>,
+}
 
 #[derive(Debug, Clone)]
 pub enum Value {
@@ -22,15 +35,8 @@ pub enum Value {
     String(String),
     Record(BTreeMap<String, Value>),
     Unit,
-    Closure {
-        lambda: Rc<typed_ast::Lambda>,
-        env: Environment,
-        self_binding: Option<BindingId>,
-    },
-    BuiltInFunction {
-        value: BuiltinFunctionValue,
-        args: Vec<Value>,
-    },
+    Closure(ClosureValue),
+    BuiltInFunction(BuiltInFunction),
 }
 
 #[derive(Debug, Clone, Default)]
@@ -44,8 +50,25 @@ struct Scope {
 }
 
 impl Environment {
-    pub fn empty() -> Self {
-        Self(None)
+    fn new() -> Self {
+        Environment(None)
+    }
+
+    pub fn new_with_builtin_values() -> Self {
+        BUILTIN_FUNCTIONS
+            .iter()
+            .enumerate()
+            .fold(Environment::new(), |agg, (index, builtin)| {
+                let binding_id = BindingId(index);
+
+                agg.extend(
+                    binding_id,
+                    Value::BuiltInFunction(BuiltInFunction {
+                        value: builtin.clone(),
+                        args: Vec::new(),
+                    }),
+                )
+            })
     }
 
     pub fn extend(&self, id: BindingId, value: Value) -> Self {
@@ -72,11 +95,14 @@ pub fn evaluate(program: TypeCheckedProgram) -> Result<Value, EvalError> {
     program
         .expressions
         .iter()
-        .try_fold((Environment::empty(), Value::Unit), |(mut env, _), expr| {
-            let value = eval_expr(&mut env, expr)?;
+        .try_fold(
+            (Environment::new_with_builtin_values(), Value::Unit),
+            |(mut env, _), expr| {
+                let value = eval_expr(&mut env, expr)?;
 
-            Ok((env, value))
-        })
+                Ok((env, value))
+            },
+        )
         .map(|(_, value)| value)
 }
 
@@ -116,7 +142,7 @@ fn eval_expr(env: &mut Environment, expr: &TypeCheckedExpression) -> Result<Valu
             let mut bound = eval_expr(env, value)?;
 
             // If the RHS of the expression is a lambda, then when we evaluate it, it will be a closure.
-            if let (ExpressionKind::Lambda(_), Value::Closure { self_binding, .. }) =
+            if let (ExpressionKind::Lambda(_), Value::Closure(ClosureValue { self_binding, .. })) =
                 (&value.kind, &mut bound)
             {
                 // We then 'inject' the binding
@@ -150,11 +176,11 @@ fn eval_expr(env: &mut Environment, expr: &TypeCheckedExpression) -> Result<Valu
             }
         }
 
-        ExpressionKind::Lambda(lambda) => Ok(Value::Closure {
+        ExpressionKind::Lambda(lambda) => Ok(Value::Closure(ClosureValue {
             lambda: Rc::new(lambda.clone()),
             env: env.clone(),
             self_binding: None,
-        }),
+        })),
 
         ExpressionKind::FunctionInvocation {
             function,
@@ -163,7 +189,7 @@ fn eval_expr(env: &mut Environment, expr: &TypeCheckedExpression) -> Result<Valu
             let evaluated_function = eval_expr(env, function)?;
 
             if arguments.is_empty() {
-                if let Value::Closure { lambda, .. } = &evaluated_function {
+                if let Value::Closure(ClosureValue { lambda, .. }) = &evaluated_function {
                     if lambda.parameter.is_none() {
                         return Ok(apply(evaluated_function, None, function.span)?);
                     }
@@ -219,28 +245,24 @@ fn eval_expr(env: &mut Environment, expr: &TypeCheckedExpression) -> Result<Valu
     }
 }
 
-fn apply(closure: Value, arg: Option<Value>, span: SourceSpan) -> Result<Value, EvalError> {
-    let Value::Closure {
+fn apply_closure(
+    ClosureValue {
         lambda,
         env,
         self_binding,
-    } = closure
-    else {
-        return Err(EvalError::invariant_due_to_type_check(
-            span,
-            "callee did not evaluate to a closure",
-        ));
-    };
-
+    }: ClosureValue,
+    arg: Option<Value>,
+    span: SourceSpan,
+) -> Result<Value, EvalError> {
     // Register the self_binding in the environment, BEFORE we apply.
     let env = match self_binding {
         Some(binding_id) => env.extend(
             binding_id,
-            Value::Closure {
+            Value::Closure(ClosureValue {
                 lambda: lambda.clone(),
                 env: env.clone(),
                 self_binding,
-            },
+            }),
         ),
         None => env,
     };
@@ -257,6 +279,37 @@ fn apply(closure: Value, arg: Option<Value>, span: SourceSpan) -> Result<Value, 
     };
 
     eval_expr(&mut env, &lambda.body)
+}
+
+fn apply_builtin(
+    mut builtin_function: BuiltInFunction,
+    arg: Option<Value>,
+) -> Result<Value, EvalError> {
+    if let Some(arg) = arg {
+        builtin_function.args.push(arg);
+    }
+
+    if builtin_function.value.num_args == builtin_function.args.len() {
+        // Apply the collected arguments to the implementation
+        return Ok((builtin_function.value.implementation)(
+            &builtin_function.args,
+        ));
+    }
+
+    Ok(Value::BuiltInFunction(builtin_function))
+}
+
+fn apply(closure: Value, arg: Option<Value>, span: SourceSpan) -> Result<Value, EvalError> {
+    match closure {
+        Value::Closure(closure_value) => apply_closure(closure_value, arg, span),
+        Value::BuiltInFunction(builtin_function) => apply_builtin(builtin_function, arg),
+        _ => {
+            return Err(EvalError::invariant_due_to_type_check(
+                span,
+                "cannot apply to a value that is not a closure or builtin function",
+            ));
+        }
+    }
 }
 
 fn eval_binary(op: BinaryOp, lhs: Value, rhs: Value, span: SourceSpan) -> Result<Value, EvalError> {
