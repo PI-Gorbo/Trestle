@@ -1,0 +1,33 @@
+docs-and-learnings/state-and-plan/design-decisions.md
+  s_f472f036916ff3::t_ef0306a1b5f242 248-282,304-306
+  s_f472f036916ff3::t_1ebb3ee8e312f9 283-301
+  s_f472f036916ff3::t_764adeb41c1bfb 307
+crates/trestle/tests/programs/03-records-and-adts/single-constructor/single-constructor.trsl
+  s_f472f036916ff3::t_fba35f53863cb7 1-8
+crates/trestle/tests/corpus.rs
+  s_f472f036916ff3::t_5fa15290ccfec4 1112-1130
+crates/trestle/tests/programs/03-records-and-adts/two-constructors/two-constructors.trsl
+  s_f472f036916ff3::t_fba35f53863cb7 1-13
+crates/trestle/tests/programs/03-records-and-adts/README.md
+  s_f472f036916ff3::t_51fe9b9f9b1f5e 20-24
+crates/trestle/tests/programs/03-records-and-adts/constructor-widening/constructor-widening.trsl
+  s_f472f036916ff3::t_fba35f53863cb7 1-15
+crates/trestle/tests/programs/03-records-and-adts/constructor-as-type/constructor-as-type.trsl
+  s_f472f036916ff3::t_fba35f53863cb7 1-13
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c40fbb00e0957f4005b13c37bac1f5ddd276f8a2",
+  "prompts": {},
+  "sessions": {
+    "s_f472f036916ff3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "29092e7c-36d6-4c31-a58c-c5d87cf039b2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "SamGorbatov <samgorbatov@propertyme.com>"
+    }
+  }
+}
