@@ -1,0 +1,13 @@
+// TARGET: a constructor is itself a type. `TrafficLight` is the parent (any of the three);
+// `TrafficLight.Red` is the child (exactly the Red constructor).
+
+type TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+let any: TrafficLight = Yellow
+
+let stop: TrafficLight.Red = Red
+
+stop

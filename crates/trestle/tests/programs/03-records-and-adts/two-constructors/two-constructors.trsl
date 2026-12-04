@@ -1,0 +1,13 @@
+// TARGET: a type with two constructors, each used as a value, one passed to a function.
+
+type Toggle =
+    | On
+    | Off
+
+let on: Toggle = On
+
+let off: Toggle = Off
+
+let id = (t: Toggle) => t
+
+id(On)

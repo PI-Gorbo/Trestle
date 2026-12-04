@@ -1,0 +1,8 @@
+// TARGET: a type with exactly one constructor. The smallest possible declaration.
+
+type Marker =
+    | Marker
+
+let m: Marker = Marker
+
+m

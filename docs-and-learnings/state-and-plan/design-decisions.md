@@ -245,7 +245,65 @@ types done right — but complete inference there is genuinely hard (decidabilit
 so rows are the proven first path, not that. Union types land naturally as the row-over-
 variants dual once rows exist.
 
+### Unions as rows, and the MLsub escape hatch
+
+A union is a row; there is no separate union machinery.
+
+- **Closed union** = closed row of constructor types. `type TrafficLight = Red | Yellow | Green`
+  is `{TrafficLight.Red, TrafficLight.Yellow, TrafficLight.Green | CLOSED}`.
+- **Open union** = open row, inferred from constructor application: `{CannotAccessUserError | r}`.
+- Keys are fully qualified names, and constructors are themselves types. So a function can
+  return two of three variants (`{Red, Yellow | r}`), and a row can mix constructors from
+  different declarations.
+
+Unification rules:
+
+| Situation | Outcome |
+|---|---|
+| open ~ open | union (extend both) |
+| open ~ closed | open must fit; its tail binds to the remainder; error on a key the closed row lacks |
+| closed ~ different closed | error; closed rows never silently grow |
+| non-row mismatch (`Int` vs `String`) | error; unions never come from plain types |
+
+Closing happens only at `type` declarations and explicit annotations; inference leaves tails
+open and generalises them.
+
+Known costs of the row approach:
+
+1. A narrow closed row doesn't flow into a wider closed row (`{Red, Yellow}` into
+   `TrafficLight`). First fix: an explicit open annotation, `{Red, Yellow | ..}`. Later fix:
+   covariant subset subsumption (needs variance tracking; arguments are contravariant).
+2. `match` needs row-aware narrowing (the remainder row after a handled case).
+3. Rows merge globally within a monomorphic binding, which degrades error messages.
+
+> **Possible future: algebraic subtyping (MLsub).** If the widening friction in (1) and (3)
+> becomes real, move to algebraic subtyping for true `A <: A | B` with principal inference.
+> This is a much larger rewrite of the checker; do not start it unless rows prove insufficient.
+
+### Qualified names: `Head.member`
+
+**Decision.** Dotted names are resolved by scope in `binding_resolution`, not by syntax.
+
+- `Head.member` is a namespace lookup when `Head` resolves to a module or type; otherwise it is
+  ordinary field access on a value. Modules and types share one namespace table, so a type with
+  constructors is a namespace of its constructors (`TrafficLight.Red`), and paths compose into
+  the FQN key (`Traffic.TrafficLight.Red`).
+- It is a **declaration error** for a value to share a name with a namespace in scope. That is
+  what removes the Java/Go shadowing surprise.
+- Uppercase module and type names are a **lint**, not a grammar rule, so lowercase type names
+  stay legal.
+- Resolution of namespace heads happens before inference. Never decide module-vs-record from
+  inferred types (field access is itself a row constraint, so that would be circular).
+- Type positions need a grammar change either way: `type_identifier` is a single `identifier`
+  today. Expressions need none, since `a.b.c` already parses as chained `field_access`.
+
+Given up: the "readable from the token alone" property of an uppercase-head grammar rule.
+
 ### Reading
+
+- Dolan & Mycroft, *Polymorphism, Subtyping and Type Inference in MLsub*; Parreaux, *The
+  Simple Essence of Algebraic Subtyping* (simple-sub). The route to `A <: A | B` if rows
+  stop being enough.
 
 - Koka; Leijen, *Type Directed Compilation of Row-typed Algebraic Effects*.
 - Algebraic effects & handlers: Eff, Frank; Unison abilities.

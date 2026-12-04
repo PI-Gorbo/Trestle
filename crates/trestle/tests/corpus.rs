@@ -1109,6 +1109,25 @@ trsl_test!(
     "03-records-and-adts/qualified-constructors/qualified-constructors.trsl",
     ignore = "needs ADTs — qualified constructor references (`Colour.Red`)"
 );
+// Type-declaration fundamentals, live on the parse stage so they drive the parser work: they
+// fail until `|` type declarations parse. `constructor-widening` pins a design decision (see
+// its header).
+trsl_test!(
+    records_single_constructor,
+    "03-records-and-adts/single-constructor/single-constructor.trsl"
+);
+trsl_test!(
+    records_two_constructors,
+    "03-records-and-adts/two-constructors/two-constructors.trsl"
+);
+trsl_test!(
+    records_constructor_as_type,
+    "03-records-and-adts/constructor-as-type/constructor-as-type.trsl"
+);
+trsl_test!(
+    records_constructor_widening,
+    "03-records-and-adts/constructor-widening/constructor-widening.trsl"
+);
 trsl_test!(
     records_algebraic_data_types,
     "03-records-and-adts/algebraic-data-types/algebraic-data-types.trsl",

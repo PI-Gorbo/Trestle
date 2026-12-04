@@ -1,0 +1,15 @@
+// TARGET: a child type flows into its parent, `TrafficLight.Red` into `TrafficLight`.
+// DESIGN DECISION PINNED: this is accepted only with covariant subset subsumption.
+// Under plain row unification a closed {Red} does not unify with the closed three-way
+// row, so if that is the chosen design, turn this into an error test instead.
+
+type TrafficLight =
+    | Red
+    | Yellow
+    | Green
+
+let stop: TrafficLight.Red = Red
+
+let light: TrafficLight = stop
+
+light

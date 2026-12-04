@@ -17,6 +17,11 @@ on `match` (tier 02) to be consumed.
 - `positional-variants` — variants carrying an ordered, unlabelled payload.
 - `record-variants` — variants whose payload is a record, so the fields are named.
 - `qualified-constructors` — naming a variant through its type, `Colour.Red`.
+- `single-constructor` — a type with exactly one constructor.
+- `two-constructors` — two constructors, each used as a value and one passed to a function.
+- `constructor-as-type` — a constructor is itself a type: parent `TrafficLight` vs child
+  `TrafficLight.Red`.
+- `constructor-widening` — a child type flowing into its parent; pins the subsumption decision.
 - `algebraic-data-types` — sum types with constructors, consumed by `match`.
 
 `records`, `field-access`, `inferred-record-let`, `nested-field-access`,
