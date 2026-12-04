@@ -1,0 +1,85 @@
+crates/trestle/tests/programs/00-basics/conditionals/if-else-expression/if-else-expression.analysed.snap
+  s_f472f036916ff3::t_a4bddc99c324a2 38,54,65,84,100,111,128,140,152,170,207,223,234,250,267,279,291,309,330,356,383,394,406,418,429,450,474,486,497,511,535,547,566,578,590,602
+crates/trestle/tests/programs/00-basics/conditionals/if-else-expression/if-else-expression.ast.snap
+  s_f472f036916ff3::t_6c5ec36bb174fb 12,30,50,63,71,87,98,106,118,127,136,144,154,172,192,205,213,226,240,249,258,266,276,289,303,320,328,337,346,354,364,377,391,400,408,419
+crates/trestle/tests/programs/00-basics/conditionals/if-expression/if-expression.analysed.snap
+  s_f472f036916ff3::t_bbd756d1f941fb 20,36,47,63,75
+crates/trestle/tests/programs/00-basics/conditionals/if-expression/if-expression.ast.snap
+  s_f472f036916ff3::t_75842a8606c61a 20,33,41,54,63
+crates/trestle/tests/programs/00-basics/functions/function-typed-parameter/function-typed-parameter.analysed.snap
+  s_f472f036916ff3::t_10c6fdad51a35d 33,45,63,117,141,153,165,191,223,239,277,293,312,336,348,381,393,412
+crates/trestle/tests/programs/00-basics/functions/function-typed-parameter/function-typed-parameter.ast.snap
+  s_f472f036916ff3::t_ad1a177bab92db 12,30,47,56,64,74,92,119,135,144,161,173,182,191,200,208,221,235,246,255
+crates/trestle/tests/programs/00-basics/functions/typed-lambda/typed-lambda.analysed.snap
+  s_f472f036916ff3::t_0ac0032405da65 44,60,71,83,102,133,145
+crates/trestle/tests/programs/00-basics/functions/typed-lambda/typed-lambda.ast.snap
+  s_f472f036916ff3::t_31f461bc3c18ae 20,42,57,72,83,91,100,109
+crates/trestle/tests/programs/00-basics/functions/typed-lambda/typed-lambda.eval.snap
+  s_f472f036916ff3::t_adff2b50bfe895 42,58,69,81
+crates/trestle/tests/programs/00-basics/functions/zero-param-lambda/zero-param-lambda.analysed.snap
+  s_f472f036916ff3::t_ed6b34140aeed9 19,31
+crates/trestle/tests/programs/00-basics/functions/zero-param-lambda/zero-param-lambda.ast.snap
+  s_f472f036916ff3::t_2d3690390b4b5c 20,29
+crates/trestle/tests/programs/00-basics/functions/zero-param-lambda/zero-param-lambda.eval.snap
+  s_f472f036916ff3::t_1569889ab785f2 17
+crates/trestle/tests/programs/00-basics/literals/bool/bool.analysed.snap
+  s_f472f036916ff3::t_8ff379119462f1 15,31
+crates/trestle/tests/programs/00-basics/literals/bool/bool.ast.snap
+  s_f472f036916ff3::t_0c2885c7cbb7db 15,28
+crates/trestle/tests/programs/00-basics/literals/float/float.analysed.snap
+  s_f472f036916ff3::t_31e3bab1255890 15,31
+crates/trestle/tests/programs/00-basics/literals/float/float.ast.snap
+  s_f472f036916ff3::t_460a9080e78e99 15,28
+crates/trestle/tests/programs/00-basics/literals/string/string.analysed.snap
+  s_f472f036916ff3::t_2847c55b5b95e0 15
+crates/trestle/tests/programs/00-basics/literals/string/string.ast.snap
+  s_f472f036916ff3::t_c630e29309ac18 15
+crates/trestle/tests/programs/00-basics/operators/addition/addition.analysed.snap
+  s_f472f036916ff3::t_a2b86bfb827ba7 18,34,45
+crates/trestle/tests/programs/00-basics/operators/addition/addition.ast.snap
+  s_f472f036916ff3::t_b7d12d3b186ebd 18,31,39
+crates/trestle/tests/programs/00-basics/type-declarations/function-type-curried/function-type-curried.analysed.snap
+  s_f472f036916ff3::t_4d141430571e26 32,79,143,159,170,182,201,226,274,290,301,313,332,357,378,409,421,439,461,492,508,520,538,569,585,597,608,626,650,662,673,704,716,728,754,766,778,797,885,911
+crates/trestle/tests/programs/00-basics/type-declarations/function-type-curried/function-type-curried.ast.snap
+  s_f472f036916ff3::t_bad7e15ad3ab3f 21,42,58,67,76,84,103,124,140,149,158,166,176,187,222,233,241,250,259,267,277,288,323,334,342,351,360,368,378,391,405,414,422,441,455,468,477,490,504,517,526,534,547,561,570,578
+crates/trestle/tests/programs/00-basics/type-declarations/function-type-higher-order/function-type-higher-order.analysed.snap
+  s_f472f036916ff3::t_382e31c403dca5 25,72,133,210,234,246,258,277,309,363,389,413,425,437,449,468,500,535,551,562,574,592,611,649,672,684,702,740,763,775,786,824,843,855,888,907,919,938,950,1031,1064,1097
+crates/trestle/tests/programs/00-basics/type-declarations/function-type-higher-order/function-type-higher-order.ast.snap
+  s_f472f036916ff3::t_de6d2c711f51cf 21,35,44,52,71,92,108,117,126,134,158,172,181,202,218,227,236,244,254,265,299,311,320,329,338,346,356,367,401,415,427,436,445,454,463,471,481,492,517,530,538,547,555,571,583,596,605,618,630,643,652,660
+crates/trestle/tests/programs/00-basics/type-declarations/function-type/function-type.analysed.snap
+  s_f472f036916ff3::t_f83bcd84c0c036 25,58,87,127,143,154,166,184,219,235,246,258,276,299,311,325,347,371,383,401,425,437,448,466,481,492,516,528,547,559,574,655,674,689
+crates/trestle/tests/programs/00-basics/type-declarations/function-type/function-type.ast.snap
+  s_f472f036916ff3::t_c9694269108ff8 21,37,46,54,73,87,96,104,122,131,139,149,160,185,198,206,215,223,233,244,269,282,290,299,307,317,328,347,356,364,383,397,406,419,433,442,450,463,472,480
+crates/trestle/tests/programs/01-pipelines/builder-as-pipeline/builder-as-pipeline.analysed.snap
+  s_f472f036916ff3::t_3ea5a39f1fb24c 46,58,77,102,147,159,178,203,235,247,265,284,295,323,341,372,384,402,420,451,463,481,497,515,526,540,571,583,595,621,633,645,664,676,688,700
+crates/trestle/tests/programs/01-pipelines/builder-as-pipeline/builder-as-pipeline.ast.snap
+  s_f472f036916ff3::t_1a8d198e686f2b 12,30,52,67,76,85,93,103,121,143,158,167,176,184,194,212,227,236,244,254,267,275,285,305,318,332,341,349,362,376,385,393,404,412,420,431
+crates/trestle/tests/programs/01-pipelines/pipeline/pipeline.analysed.snap
+  s_f472f036916ff3::t_c59766e69ae645 49,65,76,88,107,132,164,176,194,222,240,271,283,301,333,349,360,372,390,406,424,435,449,480,492,504,523,535,547,559
+crates/trestle/tests/programs/01-pipelines/pipeline/pipeline.ast.snap
+  s_f472f036916ff3::t_3875b42102ea32 12,30,52,70,81,89,98,107,115,125,143,158,167,175,185,207,220,234,243,251,269,287,300,308,317,325,336,344,352,363
+crates/trestle/tests/programs/01-pipelines/single-line-pipe/single-line-pipe.analysed.snap
+  s_f472f036916ff3::t_9d19da177e33cf 36,52,63,75,93,141,157,168,180,199,224,249,267,298,310,328,344,362,373,387,411,423,449,461,473,485
+crates/trestle/tests/programs/01-pipelines/single-line-pipe/single-line-pipe.ast.snap
+  s_f472f036916ff3::t_9d1545ad8c986f 12,30,48,61,69,78,86,96,114,136,154,165,173,182,191,199,209,228,241,255,264,272,283,291,299,310
+crates/trestle/tests/programs/03-records-and-adts/record-function-field/record-function-field.analysed.snap
+  s_f472f036916ff3::t_d1b888d653330a 33,82,94,112,152,176,190,202,227,240,266,284,311,337,364,376,400,412,439,451,540
+crates/trestle/tests/programs/03-records-and-adts/record-function-field/record-function-field.ast.snap
+  s_f472f036916ff3::t_2e909b20368340 24,40,49,60,69,77,87,105,122,131,139,149,160,188,200,209,218,231,241,249,264,273,287,296,305
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c2c53bccbbad52ac0926ee4a7111937814d1fda1",
+  "prompts": {},
+  "sessions": {
+    "s_f472f036916ff3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "29092e7c-36d6-4c31-a58c-c5d87cf039b2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "SamGorbatov <samgorbatov@propertyme.com>"
+    }
+  }
+}
