@@ -1,4 +1,3 @@
-// @skip: needs function type expressions in annotations (`(a: T) => U`) + field access
 // TARGET: a record field whose type is a function, invoked through `.` (Trestle has no
 // methods — this is a field read followed by a call).
 

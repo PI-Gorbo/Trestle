@@ -1,4 +1,3 @@
-// @skip: needs ADTs — variants with a record payload (tier 03) — PROPOSED syntax
 // TARGET: variants whose payload is a record, so the fields are named rather than
 // positional. This is the form `algebraic-data-types` consumes with `match`.
 

@@ -1,4 +1,3 @@
-// @skip: needs function type expressions in annotations (`(name: String) => Int`)
 // TARGET: a parameter annotated with a function type, satisfied by passing an
 // existing function by name.
 

@@ -1,4 +1,3 @@
-// @skip: needs ADTs + constructors + match (tiers 05/06) — PROPOSED syntax
 // TARGET: sum types with constructors, consumed by pattern matching.
 
 type Shape =

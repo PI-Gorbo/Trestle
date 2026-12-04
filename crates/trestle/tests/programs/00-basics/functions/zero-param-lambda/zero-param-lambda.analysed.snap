@@ -16,7 +16,7 @@ TypeCheckedProgram {
                         ),
                         span: SourceSpan {
                             offset: SourceOffset(
-                                273,
+                                183,
                             ),
                             length: 2,
                         },
@@ -28,7 +28,7 @@ TypeCheckedProgram {
             ),
             span: SourceSpan {
                 offset: SourceOffset(
-                    267,
+                    177,
                 ),
                 length: 9,
             },

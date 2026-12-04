@@ -1,4 +1,3 @@
-// @skip: needs the effect system (tier 05) — PROPOSED syntax, not settled
 // TARGET: `effect { }` sequences steps where each can depend on earlier results.
 // It is the imperative-reading twin of the |> pipeline.
 

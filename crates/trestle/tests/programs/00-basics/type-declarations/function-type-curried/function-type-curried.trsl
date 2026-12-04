@@ -1,4 +1,3 @@
-// @skip: needs function type expressions (`(a: Int, b: Int) => Int` as a `type` right-hand side)
 // TARGET: a multi-parameter function type currying to nested single-parameter arrows.
 //
 // `(a: Int, b: Int) => Int` is sugar for `(a: Int) => (b: Int) => Int`, exactly as the

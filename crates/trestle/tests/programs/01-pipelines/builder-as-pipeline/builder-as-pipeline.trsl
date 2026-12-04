@@ -1,4 +1,3 @@
-// @skip: needs the |> operator + partial application (tier 01)
 // TARGET: "builders are just pipelines" — data-last, curried functions chained
 // with |> replace fluent method chains (Trestle has no `.` method calls).
 

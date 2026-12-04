@@ -1,4 +1,3 @@
-// @skip: needs generic data types (tier 04) — PROPOSED syntax, not settled
 // TARGET: a data type parameterised by another type — e.g. an optional value.
 
 type Option<T> =

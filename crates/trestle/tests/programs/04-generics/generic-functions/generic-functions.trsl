@@ -1,4 +1,3 @@
-// @skip: needs type parameters (tier 04) — PROPOSED syntax, not settled
 // TARGET: functions abstracted over a type parameter.
 
 let identity = <T>(x: T) => x

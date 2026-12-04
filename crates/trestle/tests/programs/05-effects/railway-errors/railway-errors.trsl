@@ -1,4 +1,3 @@
-// @skip: needs the effect system (tier 05) — PROPOSED syntax, not settled
 // TARGET: errors are values that short-circuit a pipeline; a handler placed
 // anywhere can intercept them. No try/catch.
 

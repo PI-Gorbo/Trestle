@@ -1,4 +1,3 @@
-// @skip: needs function type expressions (`(n: Int) => Int` as a `type` right-hand side)
 // TARGET: a type alias naming a function type, used to annotate a lambda.
 //
 // The arrow is `=>`, matching lambda syntax, and the parameter name is optional — it is

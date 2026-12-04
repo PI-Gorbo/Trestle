@@ -18,7 +18,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                611,
+                                                521,
                                             ),
                                             length: 3,
                                         },
@@ -34,7 +34,7 @@ ParsedProgram {
                                 ),
                                 span: SourceSpan {
                                     offset: SourceOffset(
-                                        619,
+                                        529,
                                     ),
                                     length: 3,
                                 },
@@ -43,7 +43,7 @@ ParsedProgram {
                     ),
                     span: SourceSpan {
                         offset: SourceOffset(
-                            607,
+                            517,
                         ),
                         length: 15,
                     },
@@ -51,7 +51,7 @@ ParsedProgram {
             },
             span: SourceSpan {
                 offset: SourceOffset(
-                    590,
+                    500,
                 ),
                 length: 32,
             },
@@ -70,7 +70,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                642,
+                                                552,
                                             ),
                                             length: 3,
                                         },
@@ -84,7 +84,7 @@ ParsedProgram {
                                 ),
                                 span: SourceSpan {
                                     offset: SourceOffset(
-                                        650,
+                                        560,
                                     ),
                                     length: 3,
                                 },
@@ -93,7 +93,7 @@ ParsedProgram {
                     ),
                     span: SourceSpan {
                         offset: SourceOffset(
-                            641,
+                            551,
                         ),
                         length: 12,
                     },
@@ -101,7 +101,7 @@ ParsedProgram {
             },
             span: SourceSpan {
                 offset: SourceOffset(
-                    623,
+                    533,
                 ),
                 length: 30,
             },
@@ -119,7 +119,7 @@ ParsedProgram {
                                 ),
                                 span: SourceSpan {
                                     offset: SourceOffset(
-                                        673,
+                                        583,
                                     ),
                                     length: 3,
                                 },
@@ -128,7 +128,7 @@ ParsedProgram {
                     ),
                     span: SourceSpan {
                         offset: SourceOffset(
-                            667,
+                            577,
                         ),
                         length: 9,
                     },
@@ -136,7 +136,7 @@ ParsedProgram {
             },
             span: SourceSpan {
                 offset: SourceOffset(
-                    654,
+                    564,
                 ),
                 length: 22,
             },
@@ -146,7 +146,7 @@ ParsedProgram {
                 name: "double",
                 name_span: SourceSpan {
                     offset: SourceOffset(
-                        682,
+                        592,
                     ),
                     length: 6,
                 },
@@ -157,7 +157,7 @@ ParsedProgram {
                         ),
                         span: SourceSpan {
                             offset: SourceOffset(
-                                690,
+                                600,
                             ),
                             length: 9,
                         },
@@ -182,7 +182,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                709,
+                                                619,
                                             ),
                                             length: 1,
                                         },
@@ -195,7 +195,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                713,
+                                                623,
                                             ),
                                             length: 1,
                                         },
@@ -203,7 +203,7 @@ ParsedProgram {
                                 ),
                                 span: SourceSpan {
                                     offset: SourceOffset(
-                                        709,
+                                        619,
                                     ),
                                     length: 5,
                                 },
@@ -212,7 +212,7 @@ ParsedProgram {
                     ),
                     span: SourceSpan {
                         offset: SourceOffset(
-                            702,
+                            612,
                         ),
                         length: 12,
                     },
@@ -220,7 +220,7 @@ ParsedProgram {
             },
             span: SourceSpan {
                 offset: SourceOffset(
-                    678,
+                    588,
                 ),
                 length: 36,
             },
@@ -230,7 +230,7 @@ ParsedProgram {
                 name: "triple",
                 name_span: SourceSpan {
                     offset: SourceOffset(
-                        719,
+                        629,
                     ),
                     length: 6,
                 },
@@ -241,7 +241,7 @@ ParsedProgram {
                         ),
                         span: SourceSpan {
                             offset: SourceOffset(
-                                727,
+                                637,
                             ),
                             length: 10,
                         },
@@ -266,7 +266,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                747,
+                                                657,
                                             ),
                                             length: 1,
                                         },
@@ -279,7 +279,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                751,
+                                                661,
                                             ),
                                             length: 1,
                                         },
@@ -287,7 +287,7 @@ ParsedProgram {
                                 ),
                                 span: SourceSpan {
                                     offset: SourceOffset(
-                                        747,
+                                        657,
                                     ),
                                     length: 5,
                                 },
@@ -296,7 +296,7 @@ ParsedProgram {
                     ),
                     span: SourceSpan {
                         offset: SourceOffset(
-                            740,
+                            650,
                         ),
                         length: 12,
                     },
@@ -304,7 +304,7 @@ ParsedProgram {
             },
             span: SourceSpan {
                 offset: SourceOffset(
-                    715,
+                    625,
                 ),
                 length: 37,
             },
@@ -314,7 +314,7 @@ ParsedProgram {
                 name: "answer",
                 name_span: SourceSpan {
                     offset: SourceOffset(
-                        757,
+                        667,
                     ),
                     length: 6,
                 },
@@ -325,7 +325,7 @@ ParsedProgram {
                         ),
                         span: SourceSpan {
                             offset: SourceOffset(
-                                765,
+                                675,
                             ),
                             length: 5,
                         },
@@ -344,7 +344,7 @@ ParsedProgram {
                                 ),
                                 span: SourceSpan {
                                     offset: SourceOffset(
-                                        779,
+                                        689,
                                     ),
                                     length: 2,
                                 },
@@ -353,7 +353,7 @@ ParsedProgram {
                     ),
                     span: SourceSpan {
                         offset: SourceOffset(
-                            773,
+                            683,
                         ),
                         length: 10,
                     },
@@ -361,7 +361,7 @@ ParsedProgram {
             },
             span: SourceSpan {
                 offset: SourceOffset(
-                    753,
+                    663,
                 ),
                 length: 30,
             },
@@ -380,7 +380,7 @@ ParsedProgram {
                                     ),
                                     span: SourceSpan {
                                         offset: SourceOffset(
-                                            783,
+                                            693,
                                         ),
                                         length: 6,
                                     },
@@ -394,7 +394,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                790,
+                                                700,
                                             ),
                                             length: 2,
                                         },
@@ -403,7 +403,7 @@ ParsedProgram {
                             },
                             span: SourceSpan {
                                 offset: SourceOffset(
-                                    783,
+                                    693,
                                 ),
                                 length: 10,
                             },
@@ -416,7 +416,7 @@ ParsedProgram {
                                     ),
                                     span: SourceSpan {
                                         offset: SourceOffset(
-                                            796,
+                                            706,
                                         ),
                                         length: 6,
                                     },
@@ -430,7 +430,7 @@ ParsedProgram {
                                         ),
                                         span: SourceSpan {
                                             offset: SourceOffset(
-                                                803,
+                                                713,
                                             ),
                                             length: 1,
                                         },
@@ -439,7 +439,7 @@ ParsedProgram {
                             },
                             span: SourceSpan {
                                 offset: SourceOffset(
-                                    796,
+                                    706,
                                 ),
                                 length: 9,
                             },
@@ -447,7 +447,7 @@ ParsedProgram {
                     ),
                     span: SourceSpan {
                         offset: SourceOffset(
-                            783,
+                            693,
                         ),
                         length: 22,
                     },
@@ -460,7 +460,7 @@ ParsedProgram {
                             ),
                             span: SourceSpan {
                                 offset: SourceOffset(
-                                    808,
+                                    718,
                                 ),
                                 length: 6,
                             },
@@ -469,7 +469,7 @@ ParsedProgram {
                     },
                     span: SourceSpan {
                         offset: SourceOffset(
-                            808,
+                            718,
                         ),
                         length: 8,
                     },
@@ -477,7 +477,7 @@ ParsedProgram {
             ),
             span: SourceSpan {
                 offset: SourceOffset(
-                    783,
+                    693,
                 ),
                 length: 33,
             },

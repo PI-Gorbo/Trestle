@@ -1,4 +1,3 @@
-// @skip: needs record type expressions in field position — a field's type is a bare
 // identifier today
 // TARGET: a type alias with a nested record field type, annotating a nested literal.
 

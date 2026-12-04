@@ -1,4 +1,3 @@
-// @skip: needs the |> operator (tier 01)
 // TARGET: the whole chain on one line still means nested application.
 //   x |> f |> g  ==  g(f(x))
 

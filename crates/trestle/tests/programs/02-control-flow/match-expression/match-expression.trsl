@@ -1,4 +1,3 @@
-// @skip: needs match / pattern matching (tier 02) — PROPOSED syntax, not settled
 // TARGET: match a value against patterns, evaluating to the first arm that fits.
 // Before ADTs (tier 03), patterns are literals + a catch-all identifier.
 

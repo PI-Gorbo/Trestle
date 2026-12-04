@@ -1,4 +1,3 @@
-// @skip: needs function type expressions in nested position (`(f: (Int) => Int, x: Int) => Int`)
 // TARGET: a function type appearing inside another function type's parameter list.
 //
 // Two spellings of the same thing: naming the inner function type first (`IntOp`, the way
