@@ -1,0 +1,5 @@
+// TARGET: only the declaration of a type whose constructors carry positional payloads. Nothing uses it.
+
+type Shape =
+    | Circle(Int)
+    | Rectangle(Int, Int)

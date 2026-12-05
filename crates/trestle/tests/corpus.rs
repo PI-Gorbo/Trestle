@@ -1020,12 +1020,12 @@ trsl_test!(
 // ══ 03 records and ADTs ═══════════════════════════════════
 trsl_test!(
     records_records,
-    "03-records-and-adts/records/records.trsl",
+    "03-records-and-adts/records/records/records.trsl",
     [ast, analyse, eval]
 );
 trsl_test!(
     records_field_access,
-    "03-records-and-adts/field-access/field-access.trsl",
+    "03-records-and-adts/records/field-access/field-access.trsl",
     [ast, analyse, eval]
 );
 // An *unannotated* record binding: the binding gets a fresh type variable, so the literal
@@ -1033,12 +1033,12 @@ trsl_test!(
 // The annotated programs above never take that path.
 trsl_test!(
     records_inferred_record_let,
-    "03-records-and-adts/inferred-record-let/inferred-record-let.trsl",
+    "03-records-and-adts/records/inferred-record-let/inferred-record-let.trsl",
     [ast, analyse, eval]
 );
 trsl_test!(
     records_nested_field_access,
-    "03-records-and-adts/nested-field-access/nested-field-access.trsl",
+    "03-records-and-adts/records/nested-field-access/nested-field-access.trsl",
     [ast, analyse, eval]
 );
 // The working half of `nested-record-types` below: a field's annotation is a bare identifier,
@@ -1046,7 +1046,7 @@ trsl_test!(
 // chain check — `nestedValue.value` has to resolve to a record for the second `.` to land.
 trsl_test!(
     records_nested_record_alias,
-    "03-records-and-adts/nested-record-alias/nested-record-alias.trsl",
+    "03-records-and-adts/records/nested-record-alias/nested-record-alias.trsl",
     [ast, analyse, eval]
 );
 // Tier 01's `builder-as-pipeline` over structured data: data-last steps chained with `|>`,
@@ -1056,22 +1056,22 @@ trsl_test!(
 // because `{ ...server, name: name }` does not exist yet.
 trsl_test!(
     records_record_builder_pipeline,
-    "03-records-and-adts/record-builder-pipeline/record-builder-pipeline.trsl",
+    "03-records-and-adts/records/record-builder-pipeline/record-builder-pipeline.trsl",
     [ast, analyse, eval]
 );
 trsl_test!(
     records_nested_record_types,
-    "03-records-and-adts/nested-record-types/nested-record-types.trsl",
+    "03-records-and-adts/records/nested-record-types/nested-record-types.trsl",
     ignore = "needs *inline* record type expressions in field position"
 );
 trsl_test!(
     records_record_function_field,
-    "03-records-and-adts/record-function-field/record-function-field.trsl",
+    "03-records-and-adts/records/record-function-field/record-function-field.trsl",
     [ast, analyse, eval]
 );
 trsl_test!(
     records_field_call_chain,
-    "03-records-and-adts/field-call-chain/field-call-chain.trsl",
+    "03-records-and-adts/records/field-call-chain/field-call-chain.trsl",
     ignore = "needs mixed postfix chaining (a.b().c)"
 );
 // The three ADT variant forms, declared and constructed but never matched — `match` is a
@@ -1079,17 +1079,17 @@ trsl_test!(
 // checks and evaluates. `algebraic-data-types` below is the one that also needs `match`.
 trsl_test!(
     records_unit_variants,
-    "03-records-and-adts/unit-variants/unit-variants.trsl",
+    "03-records-and-adts/unions/unit-variants/unit-variants.trsl",
     ignore = "needs ADTs — variants with no payload"
 );
 trsl_test!(
     records_positional_variants,
-    "03-records-and-adts/positional-variants/positional-variants.trsl",
+    "03-records-and-adts/unions/positional-variants/positional-variants.trsl",
     ignore = "needs ADTs — variants with a positional payload"
 );
 trsl_test!(
     records_record_variants,
-    "03-records-and-adts/record-variants/record-variants.trsl",
+    "03-records-and-adts/unions/record-variants/record-variants.trsl",
     ignore = "needs ADTs — variants with a record payload"
 );
 // Naming a variant through its type — `Colour.Red` — alongside the bare `Green`. Two types
@@ -1106,43 +1106,55 @@ trsl_test!(
 // left side lands in. See `unit-variants` for the bare-only form this is additive over.
 trsl_test!(
     records_qualified_constructors,
-    "03-records-and-adts/qualified-constructors/qualified-constructors.trsl",
+    "03-records-and-adts/unions/qualified-constructors/qualified-constructors.trsl",
     ignore = "needs ADTs — qualified constructor references (`Colour.Red`)"
 );
-// Type-declaration fundamentals. Only the two `*-declaration` programs are live on the parse
+// Type-declaration fundamentals. Only the `*-declaration` programs are live on the parse
 // stage, driving the parser work until `|` type declarations parse; the rest are ignored until
 // then. `constructor-widening` pins a design decision (see its header).
 trsl_test!(
     records_single_constructor_declaration,
-    "03-records-and-adts/single-constructor-declaration/single-constructor-declaration.trsl"
+    "03-records-and-adts/unions/single-constructor-declaration/single-constructor-declaration.trsl",
+    [ast, analyse, eval]
 );
 trsl_test!(
     records_unit_constructors_declaration,
-    "03-records-and-adts/unit-constructors-declaration/unit-constructors-declaration.trsl"
+    "03-records-and-adts/unions/unit-constructors-declaration/unit-constructors-declaration.trsl",
+    [ast, analyse, eval]
+);
+trsl_test!(
+    records_positional_constructors_declaration,
+    "03-records-and-adts/unions/positional-constructors-declaration/positional-constructors-declaration.trsl",
+    [ast, analyse, eval]
+);
+trsl_test!(
+    records_record_constructors_declaration,
+    "03-records-and-adts/unions/record-constructors-declaration/record-constructors-declaration.trsl",
+    [ast, analyse, eval]
 );
 trsl_test!(
     records_single_constructor,
-    "03-records-and-adts/single-constructor/single-constructor.trsl",
+    "03-records-and-adts/unions/single-constructor/single-constructor.trsl",
     ignore = "needs `|` type declarations + constructor use"
 );
 trsl_test!(
     records_two_constructors,
-    "03-records-and-adts/two-constructors/two-constructors.trsl",
+    "03-records-and-adts/unions/two-constructors/two-constructors.trsl",
     ignore = "needs `|` type declarations + constructor use"
 );
 trsl_test!(
     records_constructor_as_type,
-    "03-records-and-adts/constructor-as-type/constructor-as-type.trsl",
+    "03-records-and-adts/unions/constructor-as-type/constructor-as-type.trsl",
     ignore = "needs `|` type declarations + constructors as types"
 );
 trsl_test!(
     records_constructor_widening,
-    "03-records-and-adts/constructor-widening/constructor-widening.trsl",
+    "03-records-and-adts/unions/constructor-widening/constructor-widening.trsl",
     ignore = "needs `|` type declarations + constructor widening"
 );
 trsl_test!(
     records_algebraic_data_types,
-    "03-records-and-adts/algebraic-data-types/algebraic-data-types.trsl",
+    "03-records-and-adts/unions/algebraic-data-types/algebraic-data-types.trsl",
     ignore = "needs ADTs + constructors + match"
 );
 

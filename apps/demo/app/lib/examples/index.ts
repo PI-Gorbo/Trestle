@@ -335,7 +335,7 @@ server
   {
     name: 'record-builder',
     group: 'Pipelines',
-    source: '03-records-and-adts/record-builder-pipeline',
+    source: '03-records-and-adts/records/record-builder-pipeline',
     description: 'The same pattern over a nested record — each step rebuilds rather than mutates.',
     code: `// Builders are pipelines, part two — this time the thing being built is a nested record.
 //
@@ -416,7 +416,7 @@ range
   {
     name: 'records',
     group: 'Types & records',
-    source: '03-records-and-adts/records',
+    source: '03-records-and-adts/records/records',
     description: 'Record types and record literals, via a `type` alias.',
     code: `type Point = { x: Int, y: Int }
 
@@ -429,7 +429,7 @@ p
   {
     name: 'field-access',
     group: 'Types & records',
-    source: '03-records-and-adts/field-access',
+    source: '03-records-and-adts/records/field-access',
     description: 'Reading fields back off a record with dot notation.',
     code: `type Point = { x: Int, y: Int }
 
@@ -443,7 +443,7 @@ sum
   {
     name: 'inferred-record',
     group: 'Types & records',
-    source: '03-records-and-adts/inferred-record-let',
+    source: '03-records-and-adts/records/inferred-record-let',
     description: 'A record bound with no annotation — its type is inferred from the literal.',
     code: `// No annotation on \`p\`: the binding starts as a type variable, and unifying it against
 // the record literal is what settles both the field types and the record's own type.
@@ -457,7 +457,7 @@ p.x + p.y     // 7
   {
     name: 'nested-record',
     group: 'Types & records',
-    source: '03-records-and-adts/nested-record-alias',
+    source: '03-records-and-adts/records/nested-record-alias',
     description: 'A record type nested inside another, by naming the inner type first.',
     code: `// Nesting a record inside a record type means naming the inner type first: a field's
 // annotation is a bare identifier, so \`value: { key: String }\` written inline does not
@@ -479,7 +479,7 @@ nestedValue.value.value       // "A value"
   {
     name: 'nested-field-access',
     group: 'Types & records',
-    source: '03-records-and-adts/nested-field-access',
+    source: '03-records-and-adts/records/nested-field-access',
     description: 'A record literal inside a record literal, read through a chain of `.`.',
     code: `// A record literal nested inside a record literal, read through a chain of \`.\`. Nothing
 // here is annotated: the shape of the whole thing is inferred from the literal alone.

@@ -3,6 +3,11 @@
 Structured data. Records depend on the type machinery; ADTs additionally depend
 on `match` (tier 02) to be consumed.
 
+Split into two subfolders: `records/` for record types and field access, and
+`unions/` for discriminated unions (ADTs) and their constructors.
+
+**records/**
+
 - `records` — nominal record types with named fields and record literals.
 - `field-access` — `.` reads a record field (never a method call in Trestle).
 - `inferred-record-let` — a record bound with no annotation, so its type is inferred.
@@ -13,12 +18,19 @@ on `match` (tier 02) to be consumed.
 - `nested-record-types` — the same nesting written inline, without naming the inner type.
 - `record-function-field` — a field holding a function, invoked through `.`.
 - `field-call-chain` — `a.b().c`: field read, call, field read.
+
+**unions/**
+
 - `unit-variants` — variants with no payload, so the constructor name *is* the value.
 - `positional-variants` — variants carrying an ordered, unlabelled payload.
 - `record-variants` — variants whose payload is a record, so the fields are named.
 - `qualified-constructors` — naming a variant through its type, `Colour.Red`.
 - `single-constructor-declaration` — just the declaration of a one-constructor type.
 - `unit-constructors-declaration` — just the declaration of a type with several bare constructors.
+- `positional-constructors-declaration` — just the declaration of a type whose constructors carry
+  positional payloads.
+- `record-constructors-declaration` — just the declaration of a type whose constructors carry
+  record payloads.
 - `single-constructor` — a type with exactly one constructor.
 - `two-constructors` — two constructors, each used as a value and one passed to a function.
 - `constructor-as-type` — a constructor is itself a type: parent `TrafficLight` vs child
