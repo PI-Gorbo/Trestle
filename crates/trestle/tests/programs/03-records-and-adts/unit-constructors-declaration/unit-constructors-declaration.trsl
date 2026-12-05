@@ -1,0 +1,6 @@
+// TARGET: only the declaration of a type with several bare constructors (no payloads). Nothing uses it.
+
+type TrafficLight =
+    | Red
+    | Amber
+    | Green

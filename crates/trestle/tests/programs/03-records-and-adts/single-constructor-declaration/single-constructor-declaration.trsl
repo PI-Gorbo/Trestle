@@ -1,0 +1,4 @@
+// TARGET: only the declaration of a one-constructor type. Nothing uses it.
+
+type Marker =
+    | Marker

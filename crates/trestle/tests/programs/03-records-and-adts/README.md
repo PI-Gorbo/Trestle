@@ -17,6 +17,8 @@ on `match` (tier 02) to be consumed.
 - `positional-variants` — variants carrying an ordered, unlabelled payload.
 - `record-variants` — variants whose payload is a record, so the fields are named.
 - `qualified-constructors` — naming a variant through its type, `Colour.Red`.
+- `single-constructor-declaration` — just the declaration of a one-constructor type.
+- `unit-constructors-declaration` — just the declaration of a type with several bare constructors.
 - `single-constructor` — a type with exactly one constructor.
 - `two-constructors` — two constructors, each used as a value and one passed to a function.
 - `constructor-as-type` — a constructor is itself a type: parent `TrafficLight` vs child

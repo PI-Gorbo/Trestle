@@ -1,7 +1,7 @@
 use super::{BuildError, Rule};
 use crate::parse::ast::{
-    BinaryOp, LambdaTypeExpression, Literal, OptionallyNamedTypeExpression, TypeExpressionKind,
-    UnaryOp,
+    BinaryOp, DiscriminatedUnionConstructor, DiscriminatedUnionConstructorKind,
+    LambdaTypeExpression, Literal, OptionallyNamedTypeExpression, TypeExpressionKind, UnaryOp,
 };
 use pest::pratt_parser::{Assoc, Op, PrattParser};
 use pest::{Span, iterators::Pair};
@@ -83,12 +83,71 @@ fn build_type_expression(pair: Pair<Rule>) -> Result<TypeExpression, BuildError>
         Rule::record_type_expression => build_record_type_expression(inner),
         Rule::type_identifier => Ok(build_type_identifier_expression(inner)),
         Rule::function_type_expression => build_function_type_expression(inner),
+        Rule::discriminated_union_expression => build_discriminated_union_type_expression(inner),
         rule => Err(BuildError::unexpected_rule(
             rule,
             source_span_from_pest_span(inner.as_span()),
             "a type expression",
         )),
     }
+}
+
+fn build_discriminated_union_type_expression(
+    inner: Pair<'_, Rule>,
+) -> Result<TypeExpression, BuildError> {
+    let span = inner.as_span();
+
+    let constructor_map: BTreeMap<String, DiscriminatedUnionConstructor> =
+        inner
+            .into_inner()
+            .try_fold(BTreeMap::new(), |mut map, type_constructor| {
+                let type_constructor_variant =
+                    type_constructor
+                        .into_inner()
+                        .next()
+                        .ok_or(BuildError::invariant(
+                            source_span_from_pest_span(span),
+                            "Expected a single entry for a type constructor variant",
+                        ))?;
+
+                let span = type_constructor_variant.as_span();
+                let rule = type_constructor_variant.as_rule();
+
+                match rule {
+                    Rule::type_identifier => {
+                        let (span, identifier) =
+                            get_type_identifier_from_pair(type_constructor_variant);
+                        if map.contains_key(&identifier) {
+                            return Err(BuildError::DuplicateUnionCase {
+                                name: identifier,
+                                span: source_span_from_pest_span(span),
+                            });
+                        }
+
+                        map.insert(
+                            identifier,
+                            DiscriminatedUnionConstructor {
+                                kind: DiscriminatedUnionConstructorKind::Empty,
+                                span: source_span_from_pest_span(span),
+                            },
+                        );
+
+                        Ok(map)
+                    }
+                    Rule::positional_discriminated_union_type_constructor => todo!(),
+                    Rule::named_discriminated_union_type_constructor => todo!(),
+                    _ => Err(BuildError::unexpected_rule(
+                        rule,
+                        source_span_from_pest_span(span),
+                        "encountered while building discriminated union type constructor",
+                    )),
+                }
+            })?;
+
+    Ok(TypeExpression {
+        kind: TypeExpressionKind::DiscriminatedUnion(constructor_map),
+        span: source_span_from_pest_span(span),
+    })
 }
 
 fn build_function_type_expression(inner: Pair<Rule>) -> Result<TypeExpression, BuildError> {
@@ -224,8 +283,10 @@ fn build_let(pair: Pair<Rule>) -> Result<Expression, BuildError> {
                 Rule::let_kw => {}
                 Rule::identifier_with_optional_type_declaration => {
                     // Just the identifier, without its `: Type`, for errors about the name.
-                    if let Some(identifier) =
-                        p.clone().into_inner().find(|i| i.as_rule() == Rule::identifier)
+                    if let Some(identifier) = p
+                        .clone()
+                        .into_inner()
+                        .find(|i| i.as_rule() == Rule::identifier)
                     {
                         name_span = source_span_from_pest_span(identifier.as_span());
                     }
@@ -367,16 +428,23 @@ fn build_type_opt(pair: Pair<Rule>) -> Option<TypeExpression> {
 }
 
 fn build_type_identifier_expression(pair: Pair<Rule>) -> TypeExpression {
+    let (span, ident) = get_type_identifier_from_pair(pair);
+
+    TypeExpression {
+        kind: TypeExpressionKind::Named(ident),
+        span: source_span_from_pest_span(span),
+    }
+}
+
+fn get_type_identifier_from_pair(pair: Pair<'_, Rule>) -> (Span<'_>, String) {
     let span = pair.as_span().clone();
     let ident = pair
         .into_inner()
         .next()
-        .expect("type_declaration has an identifier");
-
-    TypeExpression {
-        kind: TypeExpressionKind::Named(ident.as_str().to_string()),
-        span: source_span_from_pest_span(span),
-    }
+        .expect("type_declaration has an identifier")
+        .as_str()
+        .to_string();
+    (span, ident)
 }
 
 fn build_binary(pair: Pair<Rule>) -> Result<Expression, BuildError> {

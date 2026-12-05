@@ -34,9 +34,23 @@ pub struct LambdaTypeExpression {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub enum DiscriminatedUnionConstructorKind {
+    Empty,
+    Positional(Vec<TypeExpression>),
+    Named(BTreeMap<String, TypeExpression>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DiscriminatedUnionConstructor {
+    pub kind: DiscriminatedUnionConstructorKind,
+    pub span: SourceSpan,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum TypeExpressionKind {
     Named(String),
     Record(BTreeMap<String, TypeExpression>),
+    DiscriminatedUnion(BTreeMap<String, DiscriminatedUnionConstructor>),
     Lambda(LambdaTypeExpression),
 }
 

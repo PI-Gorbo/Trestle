@@ -1,0 +1,40 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: TypeDeclaration {
+                identifier: "Marker",
+                type_expression: TypeExpression {
+                    kind: DiscriminatedUnion(
+                        {
+                            "Marker": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        97,
+                                    ),
+                                    length: 6,
+                                },
+                            },
+                        },
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            95,
+                        ),
+                        length: 9,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    77,
+                ),
+                length: 27,
+            },
+        },
+    ],
+}

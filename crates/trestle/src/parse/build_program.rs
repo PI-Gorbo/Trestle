@@ -69,6 +69,14 @@ mod error {
             span: SourceSpan,
         },
 
+        #[error("discriminated union declares case `{name}` more than once")]
+        #[diagnostic(code(trestle::duplicate_union_case))]
+        DuplicateUnionCase {
+            name: String,
+            #[label("this case is already declared in this union")]
+            span: SourceSpan,
+        },
+
         #[error("integer literal `{literal}` is out of range")]
         #[diagnostic(
             code(trestle::int_literal_out_of_range),

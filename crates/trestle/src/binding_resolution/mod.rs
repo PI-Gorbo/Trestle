@@ -423,6 +423,7 @@ fn resolve_type_expression(
                 final_scope,
             ))
         }
+        ast::TypeExpressionKind::DiscriminatedUnion(btree_map) => todo!(),
     }
 }
 
