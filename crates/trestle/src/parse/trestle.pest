@@ -69,11 +69,18 @@ type_declaration_expression         = { "type" ~ identifier ~ "=" ~ type_express
 expr = { type_declaration_expression | let_expression | list_of_expressions | lambda_expression | if_expression | binary_expression }
 
 // Type Expressions
-comma_separated_list_of_type_expressions = _{ identifier_with_type_declaration ~ ("," ~ identifier_with_type_declaration)* }
-record_type_expression                   =  { "{" ~ comma_separated_list_of_type_expressions? ~ "}" }
+discriminated_union_expression = { ("|" ~ discriminated_union_type_constructor)+ }
+discriminated_union_type_constructor = { type_identifier | positional_discriminated_union_type_constructor | named_discriminated_union_type_constructor }
+positional_discriminated_union_type_constructor = { type_identifier ~ "(" ~ comma_separated_list_of_type_expressions ~ ")"}
+named_discriminated_union_type_constructor = { type_identifier ~ "{" ~ comma_separated_list_of_identifier_and_type_expressions ~ "}"}
+comma_separated_list_of_type_expressions = _{ type_expression ~ ("," ~ type_expression)* }
+
+comma_separated_list_of_identifier_and_type_expressions = _{ identifier_with_type_declaration ~ ("," ~ identifier_with_type_declaration)* }
+record_type_expression                   =  { "{" ~ comma_separated_list_of_identifier_and_type_expressions? ~ "}" }
 
 type_expr_with_optional_identifier                  = { (identifier ~ ":")? ~ type_expression }
 comma_separated_type_expr_with_optional_identifier = { (type_expr_with_optional_identifier ~ ("," ~ type_expr_with_optional_identifier)*)? }
+
 function_type_expression                                  = { "(" ~ comma_separated_type_expr_with_optional_identifier ~ ")" ~ "=>" ~ type_expression }
 type_identifier                                           = { identifier }
-type_expression                                           = { record_type_expression | function_type_expression | type_identifier }
+type_expression                                           = { discriminated_union_expression | record_type_expression | function_type_expression | type_identifier }
