@@ -4,7 +4,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use miette::SourceSpan;
 
 use crate::type_check::inference::LetGeneralisationLevel;
-use crate::type_check::typed_ast::RecordTail::{self, Closed};
+use crate::type_check::typed_ast::RowPolymorphicTail::{self, Closed};
 
 use super::error::TypeCheckError;
 use super::typed_ast::{Type, TypeVarId};
@@ -226,7 +226,7 @@ impl UnificationMap {
                     // Eg:
                     // type Point = { x: Int, y: Int }
                     // let p: Point = { x: 3, y: 4 }
-                    (RecordTail::Closed, RecordTail::Closed) => {
+                    (RowPolymorphicTail::Closed, RowPolymorphicTail::Closed) => {
                         let missing: BTreeSet<String> = expected_fields
                             .keys()
                             .filter(|name| !found_fields.contains_key(*name))
@@ -255,7 +255,7 @@ impl UnificationMap {
                     }
 
                     // We expect a closed record, but we receive an open one.
-                    (RecordTail::Closed, RecordTail::Open(found_tail)) => {
+                    (RowPolymorphicTail::Closed, RowPolymorphicTail::Open(found_tail)) => {
                         // error example:
                         // expected: { x: Int, y: Int }      // closed
                         // found:    { z: a | r }            // open
@@ -300,7 +300,7 @@ impl UnificationMap {
                     // Eg:
                     // let getField = (rec) => rec.field
                     // getField({field: "abc", otherField: 123 })
-                    (RecordTail::Open(expected_tail), RecordTail::Closed) => {
+                    (RowPolymorphicTail::Open(expected_tail), RowPolymorphicTail::Closed) => {
                         // error example:
                         // expected: { z: Int | r }            // open
                         // found: { x: Int, y: Int }           // closed
@@ -350,7 +350,7 @@ impl UnificationMap {
                     // and both must end in the same fresh tail r3:
                     // r1 := { y: b | r3 }   so expected = { x: a, y: b | r3 }
                     // r2 := { x: a | r3 }   so found    = { x: a, y: b | r3 }
-                    (RecordTail::Open(expected_tail), RecordTail::Open(found_tail)) => {
+                    (RowPolymorphicTail::Open(expected_tail), RowPolymorphicTail::Open(found_tail)) => {
                         // Unify the common fields first, while both maps are still borrowed.
                         for (name, expected_field) in &expected_fields {
                             if let Some(found_field) = found_fields.get(name) {
@@ -401,13 +401,13 @@ impl UnificationMap {
                         // Each tail absorbs the fields only the other side has.
                         let extension_of_expected = Type::Record {
                             fields: missing_from_expected,
-                            tail: RecordTail::Open(rest),
+                            tail: RowPolymorphicTail::Open(rest),
                         };
                         self.unify_inner(&Type::Var(expected_tail), &extension_of_expected)?;
 
                         let extension_of_found = Type::Record {
                             fields: missing_from_found,
-                            tail: RecordTail::Open(rest),
+                            tail: RowPolymorphicTail::Open(rest),
                         };
                         self.unify_inner(&extension_of_found, &Type::Var(found_tail))
                     }
@@ -742,7 +742,7 @@ mod tests {
         let r = unification_map.mint_new_type_var(LetGeneralisationLevel::new());
         let record = |field: &str| Type::Record {
             fields: BTreeMap::from([(field.to_string(), Box::new(Type::Literal(Literal::Int)))]),
-            tail: RecordTail::Open(r),
+            tail: RowPolymorphicTail::Open(r),
         };
 
         let err = unification_map

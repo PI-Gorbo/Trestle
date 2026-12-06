@@ -1,0 +1,207 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: analysed
+---
+TypeCheckedProgram {
+    expressions: [
+        TypeCheckedExpression {
+            kind: TypeDeclaration {
+                identifier: TypeBindingId(
+                    5,
+                ),
+                type_expression: DiscriminatedUnion {
+                    options: {
+                        "Circle": DiscriminatedUnionConstructor {
+                            kind: Named(
+                                {
+                                    "radius": Literal(
+                                        Int,
+                                    ),
+                                },
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    121,
+                                ),
+                                length: 22,
+                            },
+                        },
+                        "Rectangle": DiscriminatedUnionConstructor {
+                            kind: Named(
+                                {
+                                    "height": Literal(
+                                        Int,
+                                    ),
+                                    "width": Literal(
+                                        Int,
+                                    ),
+                                },
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    150,
+                                ),
+                                length: 37,
+                            },
+                        },
+                    },
+                    tail: Closed,
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    102,
+                ),
+                length: 85,
+            },
+            ty: DiscriminatedUnion {
+                options: {
+                    "Circle": DiscriminatedUnionConstructor {
+                        kind: Named(
+                            {
+                                "radius": Literal(
+                                    Int,
+                                ),
+                            },
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                121,
+                            ),
+                            length: 22,
+                        },
+                    },
+                    "Rectangle": DiscriminatedUnionConstructor {
+                        kind: Named(
+                            {
+                                "height": Literal(
+                                    Int,
+                                ),
+                                "width": Literal(
+                                    Int,
+                                ),
+                            },
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                150,
+                            ),
+                            length: 37,
+                        },
+                    },
+                },
+                tail: Closed,
+            },
+        },
+    ],
+    bindings: [],
+    type_bindings: [
+        TypedBinding {
+            name: "Int",
+            ty: Literal(
+                Int,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Float",
+            ty: Literal(
+                Float,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "String",
+            ty: Literal(
+                String,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Bool",
+            ty: Literal(
+                Bool,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Unit",
+            ty: Literal(
+                Unit,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Shape",
+            ty: DiscriminatedUnion {
+                options: {
+                    "Circle": DiscriminatedUnionConstructor {
+                        kind: Named(
+                            {
+                                "radius": Literal(
+                                    Int,
+                                ),
+                            },
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                121,
+                            ),
+                            length: 22,
+                        },
+                    },
+                    "Rectangle": DiscriminatedUnionConstructor {
+                        kind: Named(
+                            {
+                                "height": Literal(
+                                    Int,
+                                ),
+                                "width": Literal(
+                                    Int,
+                                ),
+                            },
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                150,
+                            ),
+                            length: 37,
+                        },
+                    },
+                },
+                tail: Closed,
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    102,
+                ),
+                length: 85,
+            },
+        },
+    ],
+}

@@ -11,9 +11,22 @@ use crate::parse::ast::{BinaryOp, UnaryOp};
 pub struct TypeVarId(pub usize);
 
 #[derive(Debug, Clone, PartialEq)]
-pub enum RecordTail {
+pub enum RowPolymorphicTail {
     Closed,
     Open(TypeVarId),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum DiscriminatedUnionConstructorKind {
+    Empty,
+    Positional(Vec<Type>),
+    Named(BTreeMap<String, Type>),
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct DiscriminatedUnionConstructor {
+    pub kind: DiscriminatedUnionConstructorKind,
+    pub span: SourceSpan,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -27,7 +40,11 @@ pub enum Type {
     },
     Record {
         fields: BTreeMap<String, Box<Type>>,
-        tail: RecordTail,
+        tail: RowPolymorphicTail,
+    },
+    DiscriminatedUnion {
+        options: BTreeMap<String, DiscriminatedUnionConstructor>,
+        tail: RowPolymorphicTail,
     },
 }
 
@@ -76,8 +93,31 @@ impl Type {
                     })?;
 
                 match tail {
-                    RecordTail::Closed => Ok(folded_over_fields),
-                    RecordTail::Open(type_var_id) => folder(type_var_id, folded_over_fields),
+                    RowPolymorphicTail::Closed => Ok(folded_over_fields),
+                    RowPolymorphicTail::Open(type_var_id) => {
+                        folder(type_var_id, folded_over_fields)
+                    }
+                }
+            }
+            Type::DiscriminatedUnion { options, tail } => {
+                let folded_over_options = options.values().try_fold(
+                    initial_value,
+                    |agg, constructor| match &constructor.kind {
+                        DiscriminatedUnionConstructorKind::Empty => Ok(agg),
+                        DiscriminatedUnionConstructorKind::Positional(items) => items
+                            .iter()
+                            .try_fold(agg, |agg, ty| ty.try_fold_free_type_variables(folder, agg)),
+                        DiscriminatedUnionConstructorKind::Named(fields) => fields
+                            .values()
+                            .try_fold(agg, |agg, ty| ty.try_fold_free_type_variables(folder, agg)),
+                    },
+                )?;
+
+                match tail {
+                    RowPolymorphicTail::Closed => Ok(folded_over_options),
+                    RowPolymorphicTail::Open(type_var_id) => {
+                        folder(type_var_id, folded_over_options)
+                    }
                 }
             }
         }
@@ -114,14 +154,14 @@ impl Type {
                     .collect();
 
                 match tail {
-                    RecordTail::Closed => Type::Record {
+                    RowPolymorphicTail::Closed => Type::Record {
                         fields: mapped_fields,
-                        tail: RecordTail::Closed,
+                        tail: RowPolymorphicTail::Closed,
                     },
-                    RecordTail::Open(type_var_id) => match mapper(type_var_id) {
+                    RowPolymorphicTail::Open(type_var_id) => match mapper(type_var_id) {
                         Type::Var(type_var_id) => Type::Record {
                             fields: mapped_fields,
-                            tail: RecordTail::Open(type_var_id),
+                            tail: RowPolymorphicTail::Open(type_var_id),
                         },
                         Type::Record {
                             fields: tail_fields,
@@ -130,9 +170,75 @@ impl Type {
                             fields: tail_fields.into_iter().chain(mapped_fields).collect(),
                             tail: tail_tail,
                         },
-                        Type::Literal(_) | Type::Unit | Type::Fn { .. } => unreachable!(
-                            "While mapping - the tail of a row type resolved to a non-row type."
+                        Type::DiscriminatedUnion { .. }
+                        | Type::Literal(_)
+                        | Type::Unit
+                        | Type::Fn { .. } => unreachable!(
+                            "While mapping - the tail of a record type resolved to a non-record type."
                         ),
+                    },
+                }
+            }
+            Type::DiscriminatedUnion { options, tail } => {
+                let mapped_options = options
+                    .iter()
+                    .map(|(name, constructor)| {
+                        let kind = match &constructor.kind {
+                            DiscriminatedUnionConstructorKind::Empty => {
+                                DiscriminatedUnionConstructorKind::Empty
+                            }
+                            DiscriminatedUnionConstructorKind::Positional(items) => {
+                                DiscriminatedUnionConstructorKind::Positional(
+                                    items
+                                        .iter()
+                                        .map(|ty| ty.map_free_type_variables(mapper))
+                                        .collect(),
+                                )
+                            }
+                            DiscriminatedUnionConstructorKind::Named(fields) => {
+                                DiscriminatedUnionConstructorKind::Named(
+                                    fields
+                                        .iter()
+                                        .map(|(key, ty)| {
+                                            (key.clone(), ty.map_free_type_variables(mapper))
+                                        })
+                                        .collect(),
+                                )
+                            }
+                        };
+
+                        (
+                            name.clone(),
+                            DiscriminatedUnionConstructor {
+                                kind,
+                                span: constructor.span,
+                            },
+                        )
+                    })
+                    .collect();
+
+                match tail {
+                    RowPolymorphicTail::Closed => Type::DiscriminatedUnion {
+                        options: mapped_options,
+                        tail: RowPolymorphicTail::Closed,
+                    },
+                    RowPolymorphicTail::Open(type_var_id) => match mapper(type_var_id) {
+                        Type::Var(type_var_id) => Type::DiscriminatedUnion {
+                            options: mapped_options,
+                            tail: RowPolymorphicTail::Open(type_var_id),
+                        },
+                        Type::DiscriminatedUnion {
+                            options: tail_options,
+                            tail: tail_tail,
+                        } => Type::DiscriminatedUnion {
+                            options: tail_options.into_iter().chain(mapped_options).collect(),
+                            tail: tail_tail,
+                        },
+                        Type::Record { .. } | Type::Literal(_) | Type::Unit | Type::Fn { .. } => {
+                            unreachable!(
+                                "While mapping - the tail of a discriminated union type resolved to a non-union type."
+                            )
+                        }
                     },
                 }
             }

@@ -3,7 +3,8 @@ use std::collections::{BTreeMap, BTreeSet};
 use miette::SourceSpan;
 
 use crate::binding_resolution::binding_resolved::{
-    ResolvedBinaryExpression, ResolvedFunctionInvocationExpression, ResolvedLetExpression,
+    ResolvedBinaryExpression, ResolvedDiscriminatedUnionConstructorKind,
+    ResolvedFunctionInvocationExpression, ResolvedLetExpression,
     ResolvedTypeExpression, ResolvedTypeExpressionKind, ResolvedUnaryExpression, TypeBindingId,
 };
 use crate::binding_resolution::{
@@ -13,7 +14,10 @@ use crate::binding_resolution::{
 use crate::builtin::{BUILTIN_FUNCTIONS, BUILTIN_LITERALS};
 use crate::parse::ast::{BinaryOp, UnaryOp};
 use crate::type_check::binding_table::{Scheme, TypeBindingToTypeMap};
-use crate::type_check::typed_ast::{RecordTail, TypeVarId};
+use crate::type_check::typed_ast::{
+    DiscriminatedUnionConstructor, DiscriminatedUnionConstructorKind, RowPolymorphicTail,
+    TypeVarId,
+};
 
 use super::binding_table::{BindingLookup, BindingToTypeMap};
 use super::error::TypeCheckError;
@@ -184,7 +188,7 @@ impl<'a> InferenceCtx<'a> {
                         )]),
 
                         // Unifying with an open tail!
-                        tail: RecordTail::Open(new_tail),
+                        tail: RowPolymorphicTail::Open(new_tail),
                     },
                     &type_var,
                     span,
@@ -206,15 +210,17 @@ impl<'a> InferenceCtx<'a> {
                 let type_of_field_access = match (field_types.get(&field_name), tail) {
                     (Some(found_field), _) => Ok(found_field.clone()),
 
-                    (None, RecordTail::Closed) => Err(TypeCheckError::RecordDoesNotHaveField {
-                        field_name: field_name.clone(),
-                        available: field_types.keys().cloned().collect(),
-                        span,
-                    }),
+                    (None, RowPolymorphicTail::Closed) => {
+                        Err(TypeCheckError::RecordDoesNotHaveField {
+                            field_name: field_name.clone(),
+                            available: field_types.keys().cloned().collect(),
+                            span,
+                        })
+                    }
 
                     // When we have an open row, we unify it with the field_name.
                     // we can also declare a new type variable.
-                    (None, RecordTail::Open(row)) => {
+                    (None, RowPolymorphicTail::Open(row)) => {
                         let field_type =
                             Type::Var(self.unification_map.mint_new_type_var(self.let_level));
 
@@ -226,7 +232,7 @@ impl<'a> InferenceCtx<'a> {
                                     field_name.clone(),
                                     Box::new(field_type.clone()),
                                 )]),
-                                tail: RecordTail::Open(new_tail),
+                                tail: RowPolymorphicTail::Open(new_tail),
                             },
                             &Type::Var(row),
                             span,
@@ -401,7 +407,7 @@ impl<'a> InferenceCtx<'a> {
                         .iter()
                         .map(|(key, field)| (key.clone(), Box::new(field.ty.clone())))
                         .collect(),
-                    tail: RecordTail::Closed,
+                    tail: RowPolymorphicTail::Closed,
                 };
 
                 (
@@ -653,7 +659,7 @@ fn get_type_from_type_expression(
                 .into_iter()
                 .map(|(key, value)| Ok((key, Box::new(get_type_from_type_expression(value, ctx)?))))
                 .collect::<Result<_, TypeCheckError>>()?,
-            tail: RecordTail::Closed,
+            tail: RowPolymorphicTail::Closed,
         }),
         ResolvedTypeExpressionKind::Lambda(resolved_lambda_type_expression) => Ok(Type::Fn {
             parameter: resolved_lambda_type_expression
@@ -666,7 +672,44 @@ fn get_type_from_type_expression(
                 ctx,
             )?),
         }),
-        ResolvedTypeExpressionKind::DiscriminatedUnion(btree_map) => todo!(),
+        ResolvedTypeExpressionKind::DiscriminatedUnion(btree_map) => Ok(Type::DiscriminatedUnion {
+            options: btree_map
+                .into_iter()
+                .map(|(name, constructor)| {
+                    let kind = match constructor.kind {
+                        ResolvedDiscriminatedUnionConstructorKind::Empty => {
+                            DiscriminatedUnionConstructorKind::Empty
+                        }
+                        ResolvedDiscriminatedUnionConstructorKind::Positional(items) => {
+                            DiscriminatedUnionConstructorKind::Positional(
+                                items
+                                    .into_iter()
+                                    .map(|item| get_type_from_type_expression(item, ctx))
+                                    .collect::<Result<_, TypeCheckError>>()?,
+                            )
+                        }
+                        ResolvedDiscriminatedUnionConstructorKind::Named(fields) => {
+                            DiscriminatedUnionConstructorKind::Named(
+                                fields
+                                    .into_iter()
+                                    .map(|(key, value)| {
+                                        Ok((key, get_type_from_type_expression(value, ctx)?))
+                                    })
+                                    .collect::<Result<_, TypeCheckError>>()?,
+                            )
+                        }
+                    };
+                    Ok((
+                        name,
+                        DiscriminatedUnionConstructor {
+                            kind,
+                            span: constructor.span,
+                        },
+                    ))
+                })
+                .collect::<Result<_, TypeCheckError>>()?,
+            tail: RowPolymorphicTail::Closed,
+        }),
     }
 }
 

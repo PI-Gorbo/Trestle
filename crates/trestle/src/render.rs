@@ -6,7 +6,9 @@
 use std::fmt::{self, Write as _};
 
 use crate::evaluate::{BuiltInFunction, ClosureValue, Value};
-use crate::type_check::typed_ast::{Literal, RecordTail, Type, TypeVarId};
+use crate::type_check::typed_ast::{
+    DiscriminatedUnionConstructorKind, Literal, RowPolymorphicTail, Type, TypeVarId,
+};
 
 impl fmt::Display for Value {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -158,7 +160,7 @@ fn write_type(
         }
         Type::Record {
             fields,
-            tail: RecordTail::Closed,
+            tail: RowPolymorphicTail::Closed,
         } if fields.is_empty() => out.push_str("{}"),
         // An open tail prints as `..A` after the fields: "these, plus whatever row `A` holds".
         Type::Record { fields, tail } => {
@@ -170,7 +172,7 @@ fn write_type(
                 let _ = write!(out, "{name}: ");
                 write_type(out, names, field, false);
             }
-            if let RecordTail::Open(row) = tail {
+            if let RowPolymorphicTail::Open(row) = tail {
                 if !fields.is_empty() {
                     out.push_str(", ");
                 }
@@ -178,6 +180,52 @@ fn write_type(
                 write_var(out, names, *row);
             }
             out.push_str(" }");
+        }
+        // Printed in source syntax: `| None | Some(Int) | Point { x: Int }`.
+        Type::DiscriminatedUnion { options, tail } => {
+            if parenthesise_function {
+                out.push('(');
+            }
+            for (index, (name, constructor)) in options.iter().enumerate() {
+                if index > 0 {
+                    out.push(' ');
+                }
+                let _ = write!(out, "| {name}");
+                match &constructor.kind {
+                    DiscriminatedUnionConstructorKind::Empty => {}
+                    DiscriminatedUnionConstructorKind::Positional(items) => {
+                        out.push('(');
+                        for (index, item) in items.iter().enumerate() {
+                            if index > 0 {
+                                out.push_str(", ");
+                            }
+                            write_type(out, names, item, false);
+                        }
+                        out.push(')');
+                    }
+                    DiscriminatedUnionConstructorKind::Named(fields) => {
+                        out.push_str(" { ");
+                        for (index, (field_name, field)) in fields.iter().enumerate() {
+                            if index > 0 {
+                                out.push_str(", ");
+                            }
+                            let _ = write!(out, "{field_name}: ");
+                            write_type(out, names, field, false);
+                        }
+                        out.push_str(" }");
+                    }
+                }
+            }
+            if let RowPolymorphicTail::Open(row) = tail {
+                if !options.is_empty() {
+                    out.push(' ');
+                }
+                out.push_str("| ...");
+                write_var(out, names, *row);
+            }
+            if parenthesise_function {
+                out.push(')');
+            }
         }
     }
 }
@@ -219,7 +267,7 @@ mod tests {
     use crate::binding_resolution::BindingId;
     use crate::evaluate::{ClosureValue, Environment, Value};
     use crate::type_check::typed_ast::{
-        ExpressionKind, Lambda, Literal, Param, RecordTail, Type, TypeCheckedExpression,
+        ExpressionKind, Lambda, Literal, Param, RowPolymorphicTail, Type, TypeCheckedExpression,
         TypeCheckedLiteral, TypeVarId,
     };
 
@@ -316,7 +364,7 @@ mod tests {
         assert_eq!(
             format_type(&Type::Record {
                 fields,
-                tail: RecordTail::Closed
+                tail: RowPolymorphicTail::Closed
             }),
             "{ x: Int, y: Int }"
         );
@@ -326,7 +374,7 @@ mod tests {
     fn an_empty_closed_record_type_prints_without_padding() {
         let ty = Type::Record {
             fields: BTreeMap::new(),
-            tail: RecordTail::Closed,
+            tail: RowPolymorphicTail::Closed,
         };
         assert_eq!(format_type(&ty), "{}");
     }
@@ -336,7 +384,7 @@ mod tests {
     fn an_open_record_prints_its_row_after_the_fields() {
         let ty = Type::Record {
             fields: BTreeMap::from([("x".to_owned(), Box::new(Type::Var(TypeVarId(5))))]),
-            tail: RecordTail::Open(TypeVarId(2)),
+            tail: RowPolymorphicTail::Open(TypeVarId(2)),
         };
         assert_eq!(format_type(&ty), "{ x: A, ...B }");
     }
@@ -345,7 +393,7 @@ mod tests {
     fn an_open_record_without_fields_prints_only_its_row() {
         let ty = Type::Record {
             fields: BTreeMap::new(),
-            tail: RecordTail::Open(TypeVarId(2)),
+            tail: RowPolymorphicTail::Open(TypeVarId(2)),
         };
         assert_eq!(format_type(&ty), "{ ...A }");
     }
