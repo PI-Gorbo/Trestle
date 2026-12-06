@@ -1,0 +1,88 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: TypeDeclaration {
+                identifier: "Shape",
+                type_expression: TypeExpression {
+                    kind: DiscriminatedUnion(
+                        {
+                            "Circle": DiscriminatedUnionConstructor {
+                                kind: Positional(
+                                    [
+                                        TypeExpression {
+                                            kind: Named(
+                                                "Int",
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    132,
+                                                ),
+                                                length: 3,
+                                            },
+                                        },
+                                    ],
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        125,
+                                    ),
+                                    length: 11,
+                                },
+                            },
+                            "Rectangle": DiscriminatedUnionConstructor {
+                                kind: Positional(
+                                    [
+                                        TypeExpression {
+                                            kind: Named(
+                                                "Int",
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    153,
+                                                ),
+                                                length: 3,
+                                            },
+                                        },
+                                        TypeExpression {
+                                            kind: Named(
+                                                "Int",
+                                            ),
+                                            span: SourceSpan {
+                                                offset: SourceOffset(
+                                                    158,
+                                                ),
+                                                length: 3,
+                                            },
+                                        },
+                                    ],
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        143,
+                                    ),
+                                    length: 19,
+                                },
+                            },
+                        },
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            123,
+                        ),
+                        length: 39,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    106,
+                ),
+                length: 56,
+            },
+        },
+    ],
+}

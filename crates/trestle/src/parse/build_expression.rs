@@ -3,9 +3,11 @@ use crate::parse::ast::{
     BinaryOp, DiscriminatedUnionConstructor, DiscriminatedUnionConstructorKind,
     LambdaTypeExpression, Literal, OptionallyNamedTypeExpression, TypeExpressionKind, UnaryOp,
 };
+use pest::iterators::Pairs;
 use pest::pratt_parser::{Assoc, Op, PrattParser};
 use pest::{Span, iterators::Pair};
 use std::collections::BTreeMap;
+use std::collections::btree_map::Entry;
 use std::sync::LazyLock;
 
 use super::ast::{
@@ -97,57 +99,88 @@ fn build_discriminated_union_type_expression(
 ) -> Result<TypeExpression, BuildError> {
     let span = inner.as_span();
 
-    let constructor_map: BTreeMap<String, DiscriminatedUnionConstructor> =
-        inner
-            .into_inner()
-            .try_fold(BTreeMap::new(), |mut map, type_constructor| {
-                let type_constructor_variant =
-                    type_constructor
-                        .into_inner()
-                        .next()
-                        .ok_or(BuildError::invariant(
-                            source_span_from_pest_span(span),
-                            "Expected a single entry for a type constructor variant",
-                        ))?;
+    let constructor_map: BTreeMap<String, DiscriminatedUnionConstructor> = inner
+        .into_inner()
+        .try_fold(BTreeMap::new(), |mut map, type_constructor| {
+            let (identifier, constructor) =
+                build_discriminated_union_constructor(span, type_constructor)?;
 
-                let span = type_constructor_variant.as_span();
-                let rule = type_constructor_variant.as_rule();
-
-                match rule {
-                    Rule::type_identifier => {
-                        let (span, identifier) =
-                            get_type_identifier_from_pair(type_constructor_variant);
-                        if map.contains_key(&identifier) {
-                            return Err(BuildError::DuplicateUnionCase {
-                                name: identifier,
-                                span: source_span_from_pest_span(span),
-                            });
-                        }
-
-                        map.insert(
-                            identifier,
-                            DiscriminatedUnionConstructor {
-                                kind: DiscriminatedUnionConstructorKind::Empty,
-                                span: source_span_from_pest_span(span),
-                            },
-                        );
-
-                        Ok(map)
-                    }
-                    Rule::positional_discriminated_union_type_constructor => todo!(),
-                    Rule::named_discriminated_union_type_constructor => todo!(),
-                    _ => Err(BuildError::unexpected_rule(
-                        rule,
-                        source_span_from_pest_span(span),
-                        "encountered while building discriminated union type constructor",
-                    )),
+            match map.entry(identifier) {
+                Entry::Vacant(vacant_entry) => vacant_entry.insert(constructor),
+                Entry::Occupied(occupied_entry) => {
+                    return Err(BuildError::DuplicateUnionCase {
+                        name: occupied_entry.key().clone(),
+                        span: source_span_from_pest_span(span),
+                    });
                 }
-            })?;
+            };
+
+            Ok(map)
+        })?;
 
     Ok(TypeExpression {
         kind: TypeExpressionKind::DiscriminatedUnion(constructor_map),
         span: source_span_from_pest_span(span),
     })
+}
+
+fn build_discriminated_union_constructor(
+    span: Span<'_>,
+    type_constructor: Pair<'_, Rule>,
+) -> Result<(String, DiscriminatedUnionConstructor), BuildError> {
+    let type_constructor_variant =
+        type_constructor
+            .into_inner()
+            .next()
+            .ok_or(BuildError::invariant(
+                source_span_from_pest_span(span),
+                "Expected a single entry for a type constructor variant",
+            ))?;
+
+    let span = type_constructor_variant.as_span();
+    let rule = type_constructor_variant.as_rule();
+
+    let mut iter = type_constructor_variant.into_inner();
+    let identifier = iter
+        .next()
+        .ok_or(BuildError::invariant(
+            source_span_from_pest_span(span),
+            "expected an identifier",
+        ))?
+        .as_str()
+        .to_string();
+
+    let constructor = match rule {
+        Rule::type_identifier => Ok(DiscriminatedUnionConstructor {
+            kind: DiscriminatedUnionConstructorKind::Empty,
+            span: source_span_from_pest_span(span),
+        }),
+        Rule::positional_discriminated_union_type_constructor => {
+            let list_of_type_expressions = iter
+                .map(build_type_expression)
+                .collect::<Result<Vec<_>, _>>()?;
+
+            Ok(DiscriminatedUnionConstructor {
+                kind: DiscriminatedUnionConstructorKind::Positional(list_of_type_expressions),
+                span: source_span_from_pest_span(span),
+            })
+        }
+        Rule::named_discriminated_union_type_constructor => {
+            let fields = build_fields_from_pairs(iter)?;
+
+            Ok(DiscriminatedUnionConstructor {
+                kind: DiscriminatedUnionConstructorKind::Named(fields),
+                span: source_span_from_pest_span(span),
+            })
+        }
+        _ => Err(BuildError::unexpected_rule(
+            rule,
+            source_span_from_pest_span(span),
+            "encountered while building discriminated union type constructor",
+        )),
+    }?;
+
+    Ok((identifier, constructor))
 }
 
 fn build_function_type_expression(inner: Pair<Rule>) -> Result<TypeExpression, BuildError> {
@@ -247,9 +280,21 @@ fn build_type_expr_with_optional_identifier(
 }
 
 fn build_record_type_expression(pair: Pair<Rule>) -> Result<TypeExpression, BuildError> {
-    let mut fields = BTreeMap::new();
     let span = pair.as_span().clone();
-    for field in pair.into_inner() {
+    let iter = pair.into_inner();
+    let fields = build_fields_from_pairs(iter)?;
+
+    Ok(TypeExpression {
+        kind: TypeExpressionKind::Record(fields),
+        span: source_span_from_pest_span(span),
+    })
+}
+
+fn build_fields_from_pairs(
+    pairs: Pairs<'_, Rule>,
+) -> Result<BTreeMap<String, TypeExpression>, BuildError> {
+    let mut fields = BTreeMap::new();
+    for field in pairs {
         let span = source_span_from_pest_span(field.as_span());
         let (key, value) = build_required_binding_target(field)?;
 
@@ -258,10 +303,7 @@ fn build_record_type_expression(pair: Pair<Rule>) -> Result<TypeExpression, Buil
         }
     }
 
-    Ok(TypeExpression {
-        kind: TypeExpressionKind::Record(fields),
-        span: source_span_from_pest_span(span),
-    })
+    Ok(fields)
 }
 
 fn build_list_of_expressions(pair: Pair<Rule>) -> Result<Expression, BuildError> {
