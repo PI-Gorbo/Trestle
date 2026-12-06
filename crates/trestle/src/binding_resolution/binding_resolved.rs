@@ -20,10 +20,24 @@ pub struct ResolvedLambdaTypeExpression {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub enum ResolvedDiscriminatedUnionConstructorKind {
+    Empty,
+    Positional(Vec<ResolvedTypeExpression>),
+    Named(BTreeMap<String, ResolvedTypeExpression>),
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ResolvedDiscriminatedUnionConstructor {
+    pub kind: ResolvedDiscriminatedUnionConstructorKind,
+    pub span: SourceSpan,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ResolvedTypeExpressionKind {
     Named(TypeBindingId),
     Record(BTreeMap<String, ResolvedTypeExpression>),
     Lambda(ResolvedLambdaTypeExpression),
+    DiscriminatedUnion(BTreeMap<String, ResolvedDiscriminatedUnionConstructor>),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

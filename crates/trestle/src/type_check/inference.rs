@@ -613,7 +613,10 @@ fn create_variable_env_with_builtins(binding_count: usize) -> BindingToTypeMap {
     BUILTIN_FUNCTIONS.iter().enumerate().fold(
         BindingToTypeMap::new(binding_count),
         |mut env, (index, builtin_function)| {
-            env.set(BindingId(index), Scheme::monomorphic((builtin_function.ty)()));
+            env.set(
+                BindingId(index),
+                Scheme::monomorphic((builtin_function.ty)()),
+            );
             env
         },
     )
@@ -663,6 +666,7 @@ fn get_type_from_type_expression(
                 ctx,
             )?),
         }),
+        ResolvedTypeExpressionKind::DiscriminatedUnion(btree_map) => todo!(),
     }
 }
 

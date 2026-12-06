@@ -11,7 +11,8 @@ use crate::{
     binding_resolution::{
         binding_arena::TypeBindingArea,
         binding_resolved::{
-            ResolvedBinaryExpression, ResolvedFunctionInvocationExpression,
+            ResolvedBinaryExpression, ResolvedDiscriminatedUnionConstructor,
+            ResolvedDiscriminatedUnionConstructorKind, ResolvedFunctionInvocationExpression,
             ResolvedLambdaTypeExpression, ResolvedLetExpression,
             ResolvedOptionallyNamedTypeExpression, ResolvedTypeExpression,
             ResolvedTypeExpressionKind, ResolvedUnaryExpression,
@@ -19,7 +20,9 @@ use crate::{
         scope::{Scope, TypeBindingScopeEntry, VariableBindingScopeEntry},
     },
     builtin,
-    parse::ast::{self, Expression, ExpressionKind, Literal, Param},
+    parse::ast::{
+        self, DiscriminatedUnionConstructorKind, Expression, ExpressionKind, Literal, Param,
+    },
 };
 
 pub use binding_resolved::{
@@ -170,7 +173,7 @@ fn resolve_expression(
             }
         },
         ExpressionKind::Literal(Literal::Record(map)) => {
-            let resolved_map =
+            let (resolved_map) =
                 map.into_iter()
                     .try_fold(BTreeMap::new(), |mut state, (key, value)| {
                         let (resolved_expression, _) = resolve_expression(value, scope, ctx)?;
@@ -423,7 +426,80 @@ fn resolve_type_expression(
                 final_scope,
             ))
         }
-        ast::TypeExpressionKind::DiscriminatedUnion(btree_map) => todo!(),
+        ast::TypeExpressionKind::DiscriminatedUnion(btree_map) => {
+            let (scope, map) = btree_map.into_iter().try_fold(
+                (scope.clone(), BTreeMap::new()),
+                |(scope, mut map), (key, value)| match value.kind {
+                    DiscriminatedUnionConstructorKind::Empty => {
+                        map.insert(
+                            key,
+                            ResolvedDiscriminatedUnionConstructor {
+                                kind: ResolvedDiscriminatedUnionConstructorKind::Empty,
+                                span: value.span,
+                            },
+                        );
+
+                        Ok((scope, map))
+                    }
+                    DiscriminatedUnionConstructorKind::Positional(type_expressions) => {
+                        let (updated_scope, list) = type_expressions.into_iter().try_fold(
+                            (scope, Vec::new()),
+                            |(scope, mut list), a_type_expression| {
+                                let (resolved, updated_scope) =
+                                    resolve_type_expression(a_type_expression, &scope, ctx)?;
+
+                                list.push(resolved);
+
+                                Ok((updated_scope, list))
+                            },
+                        )?;
+
+                        map.insert(
+                            key,
+                            ResolvedDiscriminatedUnionConstructor {
+                                kind: ResolvedDiscriminatedUnionConstructorKind::Positional(list),
+                                span: value.span,
+                            },
+                        );
+
+                        Ok((updated_scope, map))
+                    }
+                    DiscriminatedUnionConstructorKind::Named(btree_map) => {
+                        let (updated_scope, resolved_map) = btree_map.into_iter().try_fold(
+                            (scope, BTreeMap::new()),
+                            |(scope, mut list), (inner_key, inner_value)| {
+                                let (resolved_value, updated_scope) =
+                                    resolve_type_expression(inner_value, &scope, ctx)?;
+
+                                list.insert(inner_key, resolved_value);
+
+                                Ok((updated_scope, list))
+                            },
+                        )?;
+
+                        map.insert(
+                            key,
+                            ResolvedDiscriminatedUnionConstructor {
+                                kind: ResolvedDiscriminatedUnionConstructorKind::Named(
+                                    resolved_map,
+                                ),
+                                span: value.span,
+                            },
+                        );
+
+                        Ok((updated_scope, map))
+                    }
+                },
+            )?;
+
+            Ok((
+                ResolvedTypeExpression {
+                    kind: ResolvedTypeExpressionKind::DiscriminatedUnion(map),
+                    span: type_expression.span,
+                },
+                scope,
+            ))
+        }
     }
 }
 
