@@ -1,0 +1,62 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: value
+---
+Closure(
+    ClosureValue {
+        lambda: Lambda {
+            parameter: Some(
+                Param {
+                    binding: BindingId(
+                        0,
+                    ),
+                    ty: Literal(
+                        Int,
+                    ),
+                },
+            ),
+            body: TypeCheckedExpression {
+                kind: Literal(
+                    Record(
+                        {
+                            "value": TypeCheckedExpression {
+                                kind: Var(
+                                    BindingId(
+                                        0,
+                                    ),
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        278,
+                                    ),
+                                    length: 1,
+                                },
+                                ty: Literal(
+                                    Int,
+                                ),
+                            },
+                        },
+                    ),
+                ),
+                span: SourceSpan {
+                    offset: SourceOffset(
+                        269,
+                    ),
+                    length: 12,
+                },
+                ty: Record {
+                    fields: {
+                        "value": Literal(
+                            Int,
+                        ),
+                    },
+                    tail: Closed,
+                },
+            },
+        },
+        env: Environment(
+            None,
+        ),
+        self_binding: None,
+    },
+)

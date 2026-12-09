@@ -500,6 +500,7 @@ fn resolve_type_expression(
                 scope,
             ))
         }
+        ast::TypeExpressionKind::FieldAccess { target, identifier } => todo!(),
     }
 }
 

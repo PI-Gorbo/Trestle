@@ -1,0 +1,162 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: TypeDeclaration {
+                identifier: "TrafficLight",
+                type_expression: TypeExpression {
+                    kind: DiscriminatedUnion(
+                        {
+                            "Green": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        208,
+                                    ),
+                                    length: 5,
+                                },
+                            },
+                            "Red": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        185,
+                                    ),
+                                    length: 3,
+                                },
+                            },
+                            "Yellow": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        195,
+                                    ),
+                                    length: 6,
+                                },
+                            },
+                        },
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            183,
+                        ),
+                        length: 30,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    159,
+                ),
+                length: 54,
+            },
+        },
+        Expression {
+            kind: Let {
+                name: "any",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        219,
+                    ),
+                    length: 3,
+                },
+                type_dec: Some(
+                    TypeExpression {
+                        kind: Named(
+                            "TrafficLight",
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                224,
+                            ),
+                            length: 12,
+                        },
+                    },
+                ),
+                value: Expression {
+                    kind: Var(
+                        "Yellow",
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            239,
+                        ),
+                        length: 6,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    215,
+                ),
+                length: 32,
+            },
+        },
+        Expression {
+            kind: Let {
+                name: "stop",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        251,
+                    ),
+                    length: 4,
+                },
+                type_dec: Some(
+                    TypeExpression {
+                        kind: FieldAccess {
+                            target: TypeExpression {
+                                kind: Named(
+                                    "TrafficLight",
+                                ),
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        257,
+                                    ),
+                                    length: 12,
+                                },
+                            },
+                            identifier: "Red",
+                        },
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                257,
+                            ),
+                            length: 16,
+                        },
+                    },
+                ),
+                value: Expression {
+                    kind: Var(
+                        "Red",
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            276,
+                        ),
+                        length: 3,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    247,
+                ),
+                length: 34,
+            },
+        },
+        Expression {
+            kind: Var(
+                "stop",
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    281,
+                ),
+                length: 4,
+            },
+        },
+    ],
+}

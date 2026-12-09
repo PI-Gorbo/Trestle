@@ -64,6 +64,9 @@ fn build_type_declaration(expr_binding: Pair<Rule>) -> Result<Expression, BuildE
         .expect("type_declaration_expression has an identifier")
         .as_str()
         .to_string();
+
+    // Next, there can be 0 or more fiel accesses
+
     let type_expression = build_type_expression(
         inner
             .next()
@@ -151,7 +154,7 @@ fn build_discriminated_union_constructor(
         .to_string();
 
     let constructor = match rule {
-        Rule::type_identifier => Ok(DiscriminatedUnionConstructor {
+        Rule::type_identifier_base => Ok(DiscriminatedUnionConstructor {
             kind: DiscriminatedUnionConstructorKind::Empty,
             span: source_span_from_pest_span(span),
         }),
@@ -372,7 +375,7 @@ fn build_lambda(pair: Pair<Rule>) -> Result<Expression, BuildError> {
     for p in pair.into_inner() {
         match p.as_rule() {
             Rule::identifier_with_optional_type_declaration => params.push(build_param(p)?),
-            Rule::optional_type_declaration => return_type = build_type_opt(p),
+            Rule::optional_type_declaration => return_type = build_type_opt(p)?,
             Rule::expr => body = Some(build_expr(p)),
             rule => {
                 return Err(BuildError::unexpected_rule(
@@ -463,30 +466,45 @@ fn build_param(pair: Pair<Rule>) -> Result<Param, BuildError> {
     Ok(Param { name, type_dec })
 }
 
-fn build_type_opt(pair: Pair<Rule>) -> Option<TypeExpression> {
-    pair.into_inner()
+fn build_type_opt(pair: Pair<Rule>) -> Result<Option<TypeExpression>, BuildError> {
+    // optional_type_declaration > type_declaration > type_expression
+    let Some(type_declaration) = pair.into_inner().next() else {
+        return Ok(None);
+    };
+    let span = source_span_from_pest_span(type_declaration.as_span());
+    let type_expression = type_declaration
+        .into_inner()
         .next()
-        .map(build_type_identifier_expression)
+        .ok_or_else(|| BuildError::invariant(span, "type_declaration to have a type expression"))?;
+    build_type_expression(type_expression).map(Some)
 }
 
 fn build_type_identifier_expression(pair: Pair<Rule>) -> TypeExpression {
-    let (span, ident) = get_type_identifier_from_pair(pair);
+    let mut inner = pair.into_inner();
+    let base = inner.next().expect("type_identifier has a base");
 
-    TypeExpression {
-        kind: TypeExpressionKind::Named(ident),
-        span: source_span_from_pest_span(span),
-    }
-}
+    let initial = TypeExpression {
+        kind: TypeExpressionKind::Named(base.as_str().to_string()),
+        span: source_span_from_pest_span(base.as_span()),
+    };
 
-fn get_type_identifier_from_pair(pair: Pair<'_, Rule>) -> (Span<'_>, String) {
-    let span = pair.as_span().clone();
-    let ident = pair
-        .into_inner()
-        .next()
-        .expect("type_declaration has an identifier")
-        .as_str()
-        .to_string();
-    (span, ident)
+    inner.fold(initial, |target, access| {
+        let span = merge_spans(target.span, source_span_from_pest_span(access.as_span()));
+        let identifier = access
+            .into_inner()
+            .next()
+            .expect("type_identifier_field_access has an identifier")
+            .as_str()
+            .to_string();
+
+        TypeExpression {
+            kind: TypeExpressionKind::FieldAccess {
+                target: Box::new(target),
+                identifier,
+            },
+            span,
+        }
+    })
 }
 
 fn build_binary(pair: Pair<Rule>) -> Result<Expression, BuildError> {

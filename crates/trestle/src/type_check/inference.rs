@@ -4,8 +4,8 @@ use miette::SourceSpan;
 
 use crate::binding_resolution::binding_resolved::{
     ResolvedBinaryExpression, ResolvedDiscriminatedUnionConstructorKind,
-    ResolvedFunctionInvocationExpression, ResolvedLetExpression,
-    ResolvedTypeExpression, ResolvedTypeExpressionKind, ResolvedUnaryExpression, TypeBindingId,
+    ResolvedFunctionInvocationExpression, ResolvedLetExpression, ResolvedTypeExpression,
+    ResolvedTypeExpressionKind, ResolvedUnaryExpression, TypeBindingId,
 };
 use crate::binding_resolution::{
     BindingId, ResolvedBinding, ResolvedExpression, ResolvedExpressionKind, ResolvedLambda,
@@ -15,8 +15,7 @@ use crate::builtin::{BUILTIN_FUNCTIONS, BUILTIN_LITERALS};
 use crate::parse::ast::{BinaryOp, UnaryOp};
 use crate::type_check::binding_table::{Scheme, TypeBindingToTypeMap};
 use crate::type_check::typed_ast::{
-    DiscriminatedUnionConstructor, DiscriminatedUnionConstructorKind, RowPolymorphicTail,
-    TypeVarId,
+    DiscriminatedUnionConstructor, DiscriminatedUnionConstructorKind, RowPolymorphicTail, TypeVarId,
 };
 
 use super::binding_table::{BindingLookup, BindingToTypeMap};

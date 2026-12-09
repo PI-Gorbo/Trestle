@@ -552,6 +552,12 @@ trsl_test!(
     [ast, analyse, eval]
 );
 
+// The lambda return annotation is a full type expression: a record here, not just a name.
+trsl_test!(
+    basics_functions_record_return_type,
+    "00-basics/functions/record-return-type/record-return-type.trsl",
+    [ast, analyse, eval]
+);
 trsl_test!(
     basics_functions_closures,
     "00-basics/functions/closures/closure.trsl",
@@ -1107,7 +1113,7 @@ trsl_test!(
 trsl_test!(
     records_qualified_constructors,
     "03-records-and-adts/unions/qualified-constructors/qualified-constructors.trsl",
-    ignore = "needs ADTs — qualified constructor references (`Colour.Red`)"
+    [ast]
 );
 // Type-declaration fundamentals. Only the `*-declaration` programs are live on the parse
 // stage, driving the parser work until `|` type declarations parse; the rest are ignored until
@@ -1145,12 +1151,12 @@ trsl_test!(
 trsl_test!(
     records_constructor_as_type,
     "03-records-and-adts/unions/constructor-as-type/constructor-as-type.trsl",
-    ignore = "needs `|` type declarations + constructors as types"
+    [ast]
 );
 trsl_test!(
     records_constructor_widening,
     "03-records-and-adts/unions/constructor-widening/constructor-widening.trsl",
-    ignore = "needs `|` type declarations + constructor widening"
+    [ast]
 );
 trsl_test!(
     records_algebraic_data_types,

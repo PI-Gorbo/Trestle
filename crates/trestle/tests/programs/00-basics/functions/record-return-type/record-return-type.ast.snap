@@ -1,0 +1,88 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: Lambda(
+                Lambda {
+                    parameter: Some(
+                        Param {
+                            name: "x",
+                            type_dec: Some(
+                                TypeExpression {
+                                    kind: Named(
+                                        "Int",
+                                    ),
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            245,
+                                        ),
+                                        length: 3,
+                                    },
+                                },
+                            ),
+                        },
+                    ),
+                    return_type: Some(
+                        TypeExpression {
+                            kind: Record(
+                                {
+                                    "value": TypeExpression {
+                                        kind: Named(
+                                            "Int",
+                                        ),
+                                        span: SourceSpan {
+                                            offset: SourceOffset(
+                                                260,
+                                            ),
+                                            length: 3,
+                                        },
+                                    },
+                                },
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    251,
+                                ),
+                                length: 14,
+                            },
+                        },
+                    ),
+                    body: Expression {
+                        kind: Literal(
+                            Record(
+                                {
+                                    "value": Expression {
+                                        kind: Var(
+                                            "x",
+                                        ),
+                                        span: SourceSpan {
+                                            offset: SourceOffset(
+                                                278,
+                                            ),
+                                            length: 1,
+                                        },
+                                    },
+                                },
+                            ),
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                269,
+                            ),
+                            length: 12,
+                        },
+                    },
+                },
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    241,
+                ),
+                length: 41,
+            },
+        },
+    ],
+}

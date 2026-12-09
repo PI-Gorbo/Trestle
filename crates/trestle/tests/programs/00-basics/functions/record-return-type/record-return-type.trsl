@@ -1,0 +1,5 @@
+// A lambda whose return annotation is a structural type, not a bare name. The
+// return type must parse as a full type expression (here a `Record`), the same
+// way parameter annotations do, rather than as `Named` holding the source text.
+
+(x: Int): { value: Int } => { value: x }

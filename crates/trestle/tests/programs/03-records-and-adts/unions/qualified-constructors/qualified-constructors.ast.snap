@@ -1,0 +1,255 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: program
+---
+ParsedProgram {
+    expressions: [
+        Expression {
+            kind: TypeDeclaration {
+                identifier: "Colour",
+                type_expression: TypeExpression {
+                    kind: DiscriminatedUnion(
+                        {
+                            "Blue": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        42,
+                                    ),
+                                    length: 4,
+                                },
+                            },
+                            "Green": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        30,
+                                    ),
+                                    length: 5,
+                                },
+                            },
+                            "Red": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        20,
+                                    ),
+                                    length: 3,
+                                },
+                            },
+                        },
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            18,
+                        ),
+                        length: 28,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 46,
+            },
+        },
+        Expression {
+            kind: TypeDeclaration {
+                identifier: "Alert",
+                type_expression: TypeExpression {
+                    kind: DiscriminatedUnion(
+                        {
+                            "Amber": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        77,
+                                    ),
+                                    length: 5,
+                                },
+                            },
+                            "Red": DiscriminatedUnionConstructor {
+                                kind: Empty,
+                                span: SourceSpan {
+                                    offset: SourceOffset(
+                                        67,
+                                    ),
+                                    length: 3,
+                                },
+                            },
+                        },
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            65,
+                        ),
+                        length: 17,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    48,
+                ),
+                length: 34,
+            },
+        },
+        Expression {
+            kind: Let {
+                name: "favourite",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        88,
+                    ),
+                    length: 9,
+                },
+                type_dec: Some(
+                    TypeExpression {
+                        kind: Named(
+                            "Colour",
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                99,
+                            ),
+                            length: 6,
+                        },
+                    },
+                ),
+                value: Expression {
+                    kind: FieldAccess {
+                        target: Expression {
+                            kind: Var(
+                                "Colour",
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    108,
+                                ),
+                                length: 6,
+                            },
+                        },
+                        identifier: "Red",
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            108,
+                        ),
+                        length: 10,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    84,
+                ),
+                length: 36,
+            },
+        },
+        Expression {
+            kind: Let {
+                name: "severity",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        124,
+                    ),
+                    length: 8,
+                },
+                type_dec: Some(
+                    TypeExpression {
+                        kind: Named(
+                            "Alert",
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                134,
+                            ),
+                            length: 5,
+                        },
+                    },
+                ),
+                value: Expression {
+                    kind: FieldAccess {
+                        target: Expression {
+                            kind: Var(
+                                "Alert",
+                            ),
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    142,
+                                ),
+                                length: 5,
+                            },
+                        },
+                        identifier: "Red",
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            142,
+                        ),
+                        length: 9,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    120,
+                ),
+                length: 33,
+            },
+        },
+        Expression {
+            kind: Let {
+                name: "shorthand",
+                name_span: SourceSpan {
+                    offset: SourceOffset(
+                        157,
+                    ),
+                    length: 9,
+                },
+                type_dec: Some(
+                    TypeExpression {
+                        kind: Named(
+                            "Colour",
+                        ),
+                        span: SourceSpan {
+                            offset: SourceOffset(
+                                168,
+                            ),
+                            length: 6,
+                        },
+                    },
+                ),
+                value: Expression {
+                    kind: Var(
+                        "Green",
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            177,
+                        ),
+                        length: 5,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    153,
+                ),
+                length: 31,
+            },
+        },
+        Expression {
+            kind: Var(
+                "severity",
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    184,
+                ),
+                length: 8,
+            },
+        },
+    ],
+}

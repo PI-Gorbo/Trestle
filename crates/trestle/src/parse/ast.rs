@@ -52,6 +52,10 @@ pub enum TypeExpressionKind {
     Record(BTreeMap<String, TypeExpression>),
     DiscriminatedUnion(BTreeMap<String, DiscriminatedUnionConstructor>),
     Lambda(LambdaTypeExpression),
+    FieldAccess {
+        target: Box<TypeExpression>,
+        identifier: String,
+    },
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]

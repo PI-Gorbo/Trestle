@@ -42,9 +42,9 @@ ParsedProgram {
                                     ),
                                     span: SourceSpan {
                                         offset: SourceOffset(
-                                            163,
+                                            165,
                                         ),
-                                        length: 8,
+                                        length: 6,
                                     },
                                 },
                             ),
