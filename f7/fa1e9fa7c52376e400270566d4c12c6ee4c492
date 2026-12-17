@@ -1,0 +1,20 @@
+crates/trestle/tests/corpus.rs
+  h_9c8ae26587d24c 1081
+crates/trestle/tests/programs/03-records-and-adts/records/field-call-chain/field-call-chain.analysed.snap
+  h_9c8ae26587d24c 1-403
+crates/trestle/tests/programs/03-records-and-adts/records/field-call-chain/field-call-chain.ast.snap
+  h_9c8ae26587d24c 19,28,36,57,66,75,83,91-96,104,131,141,150,160,168,185,194,203,212
+crates/trestle/tests/programs/03-records-and-adts/records/field-call-chain/field-call-chain.eval.snap
+  h_9c8ae26587d24c 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f7fa1e9fa7c52376e400270566d4c12c6ee4c492",
+  "prompts": {},
+  "humans": {
+    "h_9c8ae26587d24c": {
+      "author": "SamGorbatov <samgorbatov@propertyme.com>"
+    }
+  }
+}
