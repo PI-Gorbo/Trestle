@@ -1078,7 +1078,7 @@ trsl_test!(
 trsl_test!(
     records_field_call_chain,
     "03-records-and-adts/records/field-call-chain/field-call-chain.trsl",
-    ignore = "needs mixed postfix chaining (a.b().c)"
+    [ast, analyse, eval]
 );
 // The three ADT variant forms, declared and constructed but never matched — `match` is a
 // separate blocker, so each of these can go live the moment its variant form parses,

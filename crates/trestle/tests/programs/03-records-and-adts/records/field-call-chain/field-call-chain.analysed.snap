@@ -1,0 +1,403 @@
+---
+source: crates/trestle/tests/corpus.rs
+expression: analysed
+---
+TypeCheckedProgram {
+    expressions: [
+        TypeCheckedExpression {
+            kind: TypeDeclaration {
+                identifier: TypeBindingId(
+                    5,
+                ),
+                type_expression: Record {
+                    fields: {
+                        "c": Literal(
+                            Int,
+                        ),
+                    },
+                    tail: Closed,
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    87,
+                ),
+                length: 23,
+            },
+            ty: Record {
+                fields: {
+                    "c": Literal(
+                        Int,
+                    ),
+                },
+                tail: Closed,
+            },
+        },
+        TypeCheckedExpression {
+            kind: TypeDeclaration {
+                identifier: TypeBindingId(
+                    6,
+                ),
+                type_expression: Record {
+                    fields: {
+                        "b": Fn {
+                            parameter: None,
+                            return_type: Record {
+                                fields: {
+                                    "c": Literal(
+                                        Int,
+                                    ),
+                                },
+                                tail: Closed,
+                            },
+                        },
+                    },
+                    tail: Closed,
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    111,
+                ),
+                length: 31,
+            },
+            ty: Record {
+                fields: {
+                    "b": Fn {
+                        parameter: None,
+                        return_type: Record {
+                            fields: {
+                                "c": Literal(
+                                    Int,
+                                ),
+                            },
+                            tail: Closed,
+                        },
+                    },
+                },
+                tail: Closed,
+            },
+        },
+        TypeCheckedExpression {
+            kind: Let {
+                binding: BindingId(
+                    0,
+                ),
+                value: TypeCheckedExpression {
+                    kind: Literal(
+                        Record(
+                            {
+                                "b": TypeCheckedExpression {
+                                    kind: Lambda(
+                                        Lambda {
+                                            parameter: None,
+                                            body: TypeCheckedExpression {
+                                                kind: Literal(
+                                                    Record(
+                                                        {
+                                                            "c": TypeCheckedExpression {
+                                                                kind: Literal(
+                                                                    Int(
+                                                                        7,
+                                                                    ),
+                                                                ),
+                                                                span: SourceSpan {
+                                                                    offset: SourceOffset(
+                                                                        175,
+                                                                    ),
+                                                                    length: 1,
+                                                                },
+                                                                ty: Literal(
+                                                                    Int,
+                                                                ),
+                                                            },
+                                                        },
+                                                    ),
+                                                ),
+                                                span: SourceSpan {
+                                                    offset: SourceOffset(
+                                                        170,
+                                                    ),
+                                                    length: 8,
+                                                },
+                                                ty: Record {
+                                                    fields: {
+                                                        "c": Literal(
+                                                            Int,
+                                                        ),
+                                                    },
+                                                    tail: Closed,
+                                                },
+                                            },
+                                        },
+                                    ),
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            164,
+                                        ),
+                                        length: 15,
+                                    },
+                                    ty: Fn {
+                                        parameter: None,
+                                        return_type: Record {
+                                            fields: {
+                                                "c": Literal(
+                                                    Int,
+                                                ),
+                                            },
+                                            tail: Closed,
+                                        },
+                                    },
+                                },
+                            },
+                        ),
+                    ),
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            159,
+                        ),
+                        length: 21,
+                    },
+                    ty: Record {
+                        fields: {
+                            "b": Fn {
+                                parameter: None,
+                                return_type: Record {
+                                    fields: {
+                                        "c": Literal(
+                                            Int,
+                                        ),
+                                    },
+                                    tail: Closed,
+                                },
+                            },
+                        },
+                        tail: Closed,
+                    },
+                },
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    144,
+                ),
+                length: 38,
+            },
+            ty: Unit,
+        },
+        TypeCheckedExpression {
+            kind: FieldAccess {
+                target: TypeCheckedExpression {
+                    kind: FunctionInvocation {
+                        function: TypeCheckedExpression {
+                            kind: FieldAccess {
+                                target: TypeCheckedExpression {
+                                    kind: Var(
+                                        BindingId(
+                                            0,
+                                        ),
+                                    ),
+                                    span: SourceSpan {
+                                        offset: SourceOffset(
+                                            182,
+                                        ),
+                                        length: 1,
+                                    },
+                                    ty: Record {
+                                        fields: {
+                                            "b": Fn {
+                                                parameter: None,
+                                                return_type: Record {
+                                                    fields: {
+                                                        "c": Literal(
+                                                            Int,
+                                                        ),
+                                                    },
+                                                    tail: Closed,
+                                                },
+                                            },
+                                        },
+                                        tail: Closed,
+                                    },
+                                },
+                                field_name: "b",
+                            },
+                            span: SourceSpan {
+                                offset: SourceOffset(
+                                    182,
+                                ),
+                                length: 3,
+                            },
+                            ty: Fn {
+                                parameter: None,
+                                return_type: Record {
+                                    fields: {
+                                        "c": Literal(
+                                            Int,
+                                        ),
+                                    },
+                                    tail: Closed,
+                                },
+                            },
+                        },
+                        arguments: [],
+                    },
+                    span: SourceSpan {
+                        offset: SourceOffset(
+                            182,
+                        ),
+                        length: 5,
+                    },
+                    ty: Record {
+                        fields: {
+                            "c": Literal(
+                                Int,
+                            ),
+                        },
+                        tail: Closed,
+                    },
+                },
+                field_name: "c",
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    182,
+                ),
+                length: 7,
+            },
+            ty: Literal(
+                Int,
+            ),
+        },
+    ],
+    bindings: [
+        TypedBinding {
+            name: "a",
+            ty: Record {
+                fields: {
+                    "b": Fn {
+                        parameter: None,
+                        return_type: Record {
+                            fields: {
+                                "c": Literal(
+                                    Int,
+                                ),
+                            },
+                            tail: Closed,
+                        },
+                    },
+                },
+                tail: Closed,
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    144,
+                ),
+                length: 38,
+            },
+        },
+    ],
+    type_bindings: [
+        TypedBinding {
+            name: "Int",
+            ty: Literal(
+                Int,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Float",
+            ty: Literal(
+                Float,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "String",
+            ty: Literal(
+                String,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Bool",
+            ty: Literal(
+                Bool,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Unit",
+            ty: Literal(
+                Unit,
+            ),
+            span: SourceSpan {
+                offset: SourceOffset(
+                    0,
+                ),
+                length: 0,
+            },
+        },
+        TypedBinding {
+            name: "Inner",
+            ty: Record {
+                fields: {
+                    "c": Literal(
+                        Int,
+                    ),
+                },
+                tail: Closed,
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    87,
+                ),
+                length: 23,
+            },
+        },
+        TypedBinding {
+            name: "Outer",
+            ty: Record {
+                fields: {
+                    "b": Fn {
+                        parameter: None,
+                        return_type: Record {
+                            fields: {
+                                "c": Literal(
+                                    Int,
+                                ),
+                            },
+                            tail: Closed,
+                        },
+                    },
+                },
+                tail: Closed,
+            },
+            span: SourceSpan {
+                offset: SourceOffset(
+                    111,
+                ),
+                length: 31,
+            },
+        },
+    ],
+}
