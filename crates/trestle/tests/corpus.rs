@@ -1068,7 +1068,7 @@ trsl_test!(
 trsl_test!(
     records_nested_record_types,
     "03-records-and-adts/records/nested-record-types/nested-record-types.trsl",
-    ignore = "needs *inline* record type expressions in field position"
+    [ast, analyse, eval]
 );
 trsl_test!(
     records_record_function_field,
