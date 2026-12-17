@@ -1,0 +1,20 @@
+crates/trestle/tests/corpus.rs
+  h_9c8ae26587d24c 1071
+crates/trestle/tests/programs/03-records-and-adts/records/nested-record-types/nested-record-types.analysed.snap
+  h_9c8ae26587d24c 1-422
+crates/trestle/tests/programs/03-records-and-adts/records/nested-record-types/nested-record-types.ast.snap
+  h_9c8ae26587d24c 19,30,39,47,64,78,89,98,107,115,123-128,136,154,171,184,194,204,212,227,236,245
+crates/trestle/tests/programs/03-records-and-adts/records/nested-record-types/nested-record-types.eval.snap
+  h_9c8ae26587d24c 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1af1db90bcd8b55ec7a049214869e5712390a0e",
+  "prompts": {},
+  "humans": {
+    "h_9c8ae26587d24c": {
+      "author": "SamGorbatov <samgorbatov@propertyme.com>"
+    }
+  }
+}
